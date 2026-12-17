@@ -1,0 +1,24 @@
+name: Apple builds
+on:
+  pull_request:
+    paths:
+      - 'clients/apple/**'
+      - 'native/**'
+      - 'Cargo.*'
+      - 'assets/**'
+      - 'pubspec.*'
+      - 'tools/build_apple_core.py'
+      - 'tools/package_apple.sh'
+      - 'tools/platform_build.mjs'
+      - '.github/workflows/build.yml'
+      - '.github/workflows/ios.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+    with:
+      matrix: '{"include":[{"platform":"apple","os":"macos-15","arch":"universal"}]}'

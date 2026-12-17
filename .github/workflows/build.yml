@@ -1,0 +1,95 @@
+name: Native platform build
+on:
+  workflow_call:
+    inputs:
+      matrix: {required: true, type: string}
+      release: {default: false, type: boolean}
+    secrets:
+      ANDROID_KEYSTORE_BASE64: {required: false}
+      ANDROID_KEYSTORE_PASSWORD: {required: false}
+      ANDROID_KEY_ALIAS: {required: false}
+      ANDROID_KEY_PASSWORD: {required: false}
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(inputs.matrix) }}
+    runs-on: ${{ matrix.os }}
+    environment: ${{ inputs.release && 'release' || 'build' }}
+    timeout-minutes: 55
+    defaults:
+      run: {shell: bash}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: clients/web/.nvmrc
+      - uses: actions/setup-java@v4
+        if: matrix.platform == 'android'
+        with: {distribution: temurin, java-version: '17', cache: gradle}
+      - run: node tools/platform_build.mjs metadata
+      - name: Android signing configuration
+        if: matrix.platform == 'android'
+        env:
+          KEYSTORE: ${{ inputs.release && secrets.ANDROID_KEYSTORE_BASE64 || '' }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE" ]; then
+            test -n "$STORE_PASSWORD" && test -n "$KEY_ALIAS" && test -n "$KEY_PASSWORD"
+            mkdir -p test/signing android
+            printf '%s' "$KEYSTORE" | base64 --decode > test/signing/release.jks
+            node --input-type=module <<'NODE'
+          import { writeFileSync } from 'node:fs';
+          import { resolve } from 'node:path';
+          const escape = s => s.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/\r/g, '\\r');
+          writeFileSync('android/key.properties', [
+            ['storeFile', resolve('test/signing/release.jks')], ['storePassword', process.env.STORE_PASSWORD],
+            ['keyAlias', process.env.KEY_ALIAS], ['keyPassword', process.env.KEY_PASSWORD],
+          ].map(([k, v]) => `${k}=${escape(v)}`).join('\n'));
+          NODE
+            echo 'ANDROID_SIGNED=true' >> "$GITHUB_ENV"
+          else
+            if [ '${{ inputs.release }}' = true ]; then
+              echo '正式分发需要 Android 发布签名配置。' >&2
+              exit 1
+            fi
+            echo 'ANDROID_SIGNED=false' >> "$GITHUB_ENV"
+            echo '未配置 Android 密钥：仅编译，不分发无签名 APK。' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: gradle/actions/setup-gradle@v4
+        if: matrix.platform == 'android'
+        with: {gradle-version: '9.3.1'}
+      - name: Build Android Compose
+        if: matrix.platform == 'android'
+        run: |
+          rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+          sdk="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1)"
+          "$sdk" 'platforms;android-36' 'build-tools;36.0.0' 'ndk;28.2.13676358'
+          npm install --global pnpm@10.33.2
+          pnpm --dir clients/web install --frozen-lockfile
+          gradle -p clients/android :app:assembleRelease --max-workers=2 --no-daemon
+      - name: Build Apple applications
+        if: matrix.platform == 'apple'
+        run: |
+          rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios aarch64-apple-darwin x86_64-apple-darwin
+          npm install --global pnpm@10.33.2
+          pnpm --dir clients/web install --frozen-lockfile
+          python3 tools/build_apple_core.py
+          bash tools/package_apple.sh
+      - if: matrix.platform == 'android'
+        run: node tools/platform_build.mjs package '${{ matrix.platform }}' '${{ matrix.arch }}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: distribution-${{ matrix.platform }}
+          path: test/distribution/*
+          if-no-files-found: ${{ inputs.release && 'error' || 'ignore' }}
+          retention-days: 7
+      - name: Remove signing material
+        if: always() && matrix.platform == 'android'
+        run: |
+          rm -f android/key.properties
+          rm -rf test/signing

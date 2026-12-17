@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ParkNativeArch Condition="'$(ParkNativeArch)' == '' And ('$(RuntimeIdentifier)' == 'win-arm64' Or '$(Platform)' == 'ARM64')">arm64</ParkNativeArch>
+    <ParkNativeArch Condition="'$(ParkNativeArch)' == ''">x64</ParkNativeArch>
+    <NativeOutput>$(MSBuildThisFileDirectory)..\..\..\..\build\windows-core</NativeOutput>
+    <NativeOutput Condition="'$(ParkNativeArch)' == 'arm64'">$(NativeOutput)-arm64</NativeOutput>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(NativeOutput)\park_ffi.cs" Link="Generated\ParkBindings.cs" />
+    <None Include="$(NativeOutput)\park_ffi.dll" Link="park_ffi.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="PrepareParkBindings" BeforeTargets="PrepareForBuild">
+    <Exec Command="python &quot;$(MSBuildThisFileDirectory)..\..\..\..\tools\build_windows_core.py&quot; $(ParkNativeArch)" />
+  </Target>
+</Project>

@@ -1,0 +1,143 @@
+# Dot directories: only standard .github/ content and .agents/skills/ are tracked
+.*/
+!/.github/
+/.github/*/
+!/.github/workflows/
+!/.github/actions/
+!/.github/ISSUE_TEMPLATE/
+!/.github/PULL_REQUEST_TEMPLATE/
+!/.github/DISCUSSION_TEMPLATE/
+!/.agents/
+/.agents/*
+!/.agents/skills/
+
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.history
+migrate_working_dir/
+
+# 本地凭据与签名材料（示例配置只使用占位符）
+.env
+.env.*
+!.env.example
+!.env.sample
+key.properties
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.p8
+*.key
+*.pem
+*.keychain
+*.keychain-db
+*.mobileprovision
+credentials.json
+credentials.*.json
+cookies.txt
+cookies.json
+cookies.*.json
+session.json
+session.*.json
+*.session
+*.session-journal
+
+# 用户数据、备份与网络抓包
+*.parkbak
+*.har
+*.pcap
+*.pcapng
+*.bak
+/backups/
+/logs/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+
+# Flutter/Dart/Pub related
+**/doc/api/
+.flutter-plugins-dependencies
+/build/
+/target/
+/clients/android/app/build/
+/clients/android/build/
+/clients/android/local.properties
+/coverage/
+/test/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Source runner
+tools/source-runner/node_modules/
+
+/android/build/
+
+# Local planning notes
+docs/superpowers/
+/docs/ARCHITECTURE_DESIGN.md
+/docs/TASK.md
+/docs/web/WEB_UX_IMPROVEMENT_PLAN.md
+
+# iOS 启动图目录的本地说明
+/ios/Runner/Assets.xcassets/LaunchImage.imageset/README.md
+
+# 无关 Agent 配置和个人说明（任意层级，覆盖大小写变体）
+.[Cc][Ll][Aa][Uu][Dd][Ee]/
+[Cc][Ll][Aa][Uu][Dd][Ee].md
+[Cc][Ll][Aa][Uu][Dd][Ee].*.md
+
+# Web dependencies, generated shared assets and private runtime data
+/clients/web/node_modules/
+/clients/web/**/node_modules/
+/clients/web/**/dist/
+/clients/web/**/*.tsbuildinfo
+/clients/web/assets/
+/clients/web/data/
+/clients/web/downloads/
+/clients/web/logs/
+/clients/web/cache/
+/clients/web/coverage/
+/clients/web/test/
+
+# Windows build outputs, synced shared assets and local runtime data
+/clients/windows/**/bin/
+/clients/windows/**/obj/
+/clients/windows/.vs/
+/clients/windows/assets/
+/clients/apple/Generated/
+/clients/apple/Sources/ParkCore/park_ffi.swift
+/clients/apple/.build/
+/clients/windows/data/
+/clients/windows/downloads/
+/clients/windows/logs/
+/clients/windows/cache/
+/clients/windows/publish/
+
+# iOS generated files and local signing configuration
+/ios/Pods/
+/ios/Flutter/ephemeral/
+/ios/Flutter/Generated.xcconfig
+/ios/Flutter/flutter_export_environment.sh
+/ios/Flutter/Signing.xcconfig
+/ios/Flutter/Flutter.framework/
+/ios/Flutter/App.framework/
+/ios/Flutter/Flutter.podspec
+/ios/Runner/GeneratedPluginRegistrant.*
+/ios/Podfile.lock
+/ios/**/*.xcuserstate
+/ios/**/xcuserdata/

@@ -1,0 +1,179 @@
+name: 全平台发布
+on:
+  push:
+    branches: ['codex/release-*']
+  workflow_dispatch:
+    inputs:
+      action:
+        type: choice
+        options: [build, publish]
+        required: true
+      prerelease:
+        description: 发布为 GitHub 体验版，保留 Docker latest 标签
+        type: boolean
+        default: false
+      release_tag:
+        description: 已签收的标签（从默认分支执行发布时填写）
+        type: string
+      run:
+        description: 已签收的构建运行号（发布时填写）
+        type: string
+      arm64:
+        description: arm64-v8a 已验包 SHA-256
+        type: string
+      armv7:
+        description: armeabi-v7a 已验包 SHA-256
+        type: string
+      x64:
+        description: x86_64 已验包 SHA-256
+        type: string
+permissions:
+  contents: read
+jobs:
+  checks:
+    if: github.event_name == 'push' || inputs.action == 'build'
+    uses: ./.github/workflows/check.yml
+  native:
+    if: github.event_name == 'push' || inputs.action == 'build'
+    uses: ./.github/workflows/build.yml
+    with:
+      matrix: '{"include":[{"platform":"android","os":"ubuntu-24.04","arch":"arm64-armv7-x64"},{"platform":"apple","os":"macos-15","arch":"universal"}]}'
+      release: true
+    secrets: inherit
+  windows:
+    if: github.event_name == 'push' || inputs.action == 'build'
+    uses: ./.github/workflows/windows-release.yml
+    secrets: inherit
+  linux:
+    if: github.event_name == 'push' || inputs.action == 'build'
+    uses: ./.github/workflows/linux-release.yml
+  web-build:
+    if: github.event_name == 'push' || inputs.action == 'build'
+    uses: ./.github/workflows/web-docker.yml
+    with:
+      publish: false
+  verify:
+    if: inputs.action == 'publish' && (github.ref_type == 'tag' || (inputs.release_tag != '' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)))
+    runs-on: ubuntu-24.04
+    environment: release
+    concurrency: native-publish-${{ inputs.release_tag || github.ref_name }}
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_TAG: ${{ inputs.release_tag }}
+      RUN: ${{ inputs.run }}
+      ARM64: ${{ inputs.arm64 }}
+      ARMV7: ${{ inputs.armv7 }}
+      X64: ${{ inputs.x64 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.release_tag || github.ref }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: 核对候选来源和版本
+        id: meta
+        run: |
+          [[ "$RUN" =~ ^[0-9]+$ ]]
+          revision=$(git rev-parse HEAD)
+          tag=${SOURCE_TAG:-$GITHUB_REF_NAME}
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(git rev-parse "refs/tags/$tag^{commit}")" = "$revision"
+          git merge-base --is-ancestor "$revision" origin/main
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" | jq -e --arg rev "$revision"             '.head_sha == $rev and .path == ".github/workflows/release.yml" and (.event == "workflow_dispatch" or .event == "push") and .conclusion == "success"'
+          GITHUB_REF_TYPE=tag GITHUB_REF_NAME="$tag" node tools/platform_build.mjs metadata
+          gh run download "$RUN" --name distribution-android --dir test/release
+          gh run download "$RUN" --name distribution-apple --dir test/apple
+          gh run download "$RUN" --name distribution-windows-x64 --dir test/windows
+          gh run download "$RUN" --name distribution-windows-arm64 --dir test/windows
+          gh run download "$RUN" --name distribution-linux-amd64 --dir test/linux
+      - name: 核对 Linux 包名、架构、版本和摘要
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: bash clients/linux/verify-package.sh test/linux "$VERSION"
+      - name: 核对三份已验 APK 和正式签名
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+          NUMBER: ${{ steps.meta.outputs.build_number }}
+        run: |
+          cd test/release
+          shopt -s nullglob
+          files=(*)
+          test "${#files[@]}" -eq 6
+          tools="$ANDROID_HOME/build-tools/36.0.0"
+          if [[ ! -x "$tools/apksigner" || ! -x "$tools/aapt" ]]; then
+            sdk="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1)"
+            "$sdk" 'build-tools;36.0.0'
+          fi
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            case "$abi" in
+              arm64-v8a) hash="$ARM64"; code=$((2000 + NUMBER));;
+              armeabi-v7a) hash="$ARMV7"; code=$((1000 + NUMBER));;
+              x86_64) hash="$X64"; code=$((4000 + NUMBER));;
+            esac
+            [[ "$hash" =~ ^[0-9a-f]{64}$ ]]
+            file="HentaiPark-$VERSION-$NUMBER-android-$abi.apk"
+            printf '%s  %s\n' "$hash" "$file" | sha256sum --check -
+            test "$(cat "$file.sha256")" = "$hash  $file"
+            "$tools/apksigner" verify --verbose --print-certs "$file" > "$RUNNER_TEMP/apk-signature"
+            grep -E '^Verified using v[23] scheme .*: true[[:space:]]*$' "$RUNNER_TEMP/apk-signature"
+            grep -E '^Signer #1 certificate SHA-256 digest:[[:space:]]*013a0a7ad720b9f5e7da317017bec56f170ad97c347859defcbed1c083ddf817[[:space:]]*$' "$RUNNER_TEMP/apk-signature"
+            "$tools/aapt" dump badging "$file" > "$RUNNER_TEMP/badging"
+            grep -F "name='com.hentaipark.hentai_park' versionCode='$code' versionName='$VERSION'" "$RUNNER_TEMP/badging"
+            grep -E "^native-code:[[:space:]]+'${abi}'[[:space:]]*$" "$RUNNER_TEMP/badging"
+          done
+      - name: 发布已签收的原文件
+        run: |
+          node tools/platform_build.mjs notes docs/RELEASE_NOTES.md
+          (cd test/apple && sha256sum --check --strict -- *.sha256)
+          (cd test/windows && sha256sum --check --strict -- *.sha256)
+          test "$(find test/apple -maxdepth 1 -name '*.ipa' | wc -l)" -eq 1
+          test "$(find test/apple -maxdepth 1 -name '*-macos-*.zip' | wc -l)" -eq 1
+          for arch in x64 arm64; do
+            compgen -G "test/windows/*-windows-$arch-setup*.exe"
+            compgen -G "test/windows/*-windows-$arch-portable*.zip"
+          done
+          mv test/apple/* test/windows/* test/linux/* test/release/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-distribution
+          path: |
+            test/release/*
+            test/release-notes.md
+          if-no-files-found: error
+          retention-days: 1
+  web-publish:
+    needs: verify
+    uses: ./.github/workflows/web-docker.yml
+    with:
+      publish: true
+      prerelease: ${{ inputs.prerelease }}
+      source_tag: ${{ needs.verify.outputs.tag }}
+    secrets: inherit
+  publish:
+    needs: [verify, web-publish]
+    runs-on: ubuntu-24.04
+    environment: release
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: ${{ needs.verify.outputs.tag }}
+      PRERELEASE: ${{ inputs.prerelease }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: verified-distribution, path: test}
+      - name: 发布已签收的原文件
+        run: |
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" test/release/* --repo "$GITHUB_REPOSITORY"
+          else
+            flags=()
+            if [[ "$PRERELEASE" == true ]]; then flags+=(--prerelease --latest=false); fi
+            gh release create "$RELEASE_TAG" test/release/* --repo "$GITHUB_REPOSITORY" --verify-tag --title "HentaiPark $RELEASE_TAG" --notes-file test/release-notes.md "${flags[@]}"
+          fi
