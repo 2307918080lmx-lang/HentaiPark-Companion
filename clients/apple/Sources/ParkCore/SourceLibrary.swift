@@ -36,17 +36,14 @@ public final class SourceLibrary: BundledScripts, @unchecked Sendable {
     guard let unmanaged = CFNetworkCopySystemProxySettings() else { return "" }
     guard let settings = unmanaged.takeRetainedValue() as? [String: Any] else { return "" }
     func value(_ key: CFString) -> Any? { settings[key as String] }
+    // The HTTPS proxy keys are macOS-only in the CFNetwork SDK. On iOS the
+    // system-wide HTTP proxy entry is the one used for both schemes.
     let httpOn = value(kCFNetworkProxiesHTTPEnable) as? Bool ?? false
-    let httpsOn = value(kCFNetworkProxiesHTTPSEnable) as? Bool ?? false
     let httpHost = (value(kCFNetworkProxiesHTTPProxy) as? String) ?? ""
-    let httpsHost = (value(kCFNetworkProxiesHTTPSProxy) as? String) ?? ""
     let httpPort = (value(kCFNetworkProxiesHTTPPort) as? Int) ?? 0
-    let httpsPort = (value(kCFNetworkProxiesHTTPSPort) as? Int) ?? 0
-    let useHTTP = httpOn && !httpHost.isEmpty && httpPort > 0
-    let useHTTPS = httpsOn && !httpsHost.isEmpty && httpsPort > 0
-    guard useHTTP || useHTTPS else { return "" }
-    let host = (useHTTP ? httpHost : httpsHost).trimmingCharacters(in: .whitespacesAndNewlines)
-    let port = useHTTP ? httpPort : httpsPort
+    guard httpOn, !httpHost.isEmpty, httpPort > 0 else { return "" }
+    let host = httpHost.trimmingCharacters(in: .whitespacesAndNewlines)
+    let port = httpPort
     guard !host.isEmpty, port > 0, port <= 65535, !host.contains(":"),
           !host.unicodeScalars.contains(where: { CharacterSet.controlCharacters.contains($0) }) else { return "" }
     return "\(host):\(port)"
