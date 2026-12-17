@@ -408,7 +408,7 @@ private struct ScreenCapture: UIViewRepresentable {
 }
 #endif
 
-private let librarySections = ["发现", "收藏", "下载", "我的"]
+private let librarySections = ["发现", "收藏", "下载", "我的", "AI"]
 
 @MainActor
 private final class LibraryModel: ObservableObject {
@@ -465,6 +465,7 @@ private enum LibraryDestination {
     @State private var homeRefresh = 0
     @State private var interactionSources = Set<String>()
     @StateObject private var siteDisplayOrder = SiteDisplayOrder()
+    @StateObject private var companion = CompanionAIStore()
     @Binding var group: Int
     @State private var retry = 0
     @Binding var destination: LibraryDestination?
@@ -479,7 +480,7 @@ private enum LibraryDestination {
     @State private var showingComicExports = false
     @State private var scheduledBackupFailed = false
     private let labels = librarySections
-    private let symbols = ["safari", "heart", "arrow.down.circle", "person.crop.circle"]
+    private let symbols = ["safari", "heart", "arrow.down.circle", "person.crop.circle", "sparkles"]
     @Environment(\.sizeCategory) private var textSize
     @Environment(\.scenePhase) private var phase
     #if os(iOS)
@@ -502,7 +503,25 @@ private enum LibraryDestination {
             #else
             let wide = fitsColumns
             #endif
-            if wide {
+            if wide && group == 4 {
+                HStack(spacing: 0) {
+                    if geometry.size.width >= (textSize.isAccessibilityCategory ? 1280 : 1000) {
+                        List {
+                            ForEach(labels.indices, id: \.self) { index in
+                                Button { choose(index) } label: { rootLabel(index) }
+                                    .accessibilityAddTraits(group == index ? [.isSelected] : [])
+                            }
+                        }.listStyle(.sidebar).frame(width: 180)
+                        Divider()
+                    }
+                    VStack(alignment: .leading) {
+                        if geometry.size.width < (textSize.isAccessibilityCategory ? 1280 : 1000) { sectionPicker }
+                        CompanionAIView(store: companion, session: model.session, library: InstalledSources.library,
+                                        tr: access.tr, locale: access.locale,
+                                        incognito: access.privacy?.incognito == true)
+                    }.frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+            } else if wide {
                 HStack(spacing: 0) {
                     if geometry.size.width >= (textSize.isAccessibilityCategory ? 1280 : 1000) {
                         List {
@@ -646,7 +665,11 @@ private enum LibraryDestination {
     }
 
     @ViewBuilder private func section(_ index: Int) -> some View {
-        if index == 3 {
+        if index == 4 {
+            CompanionAIView(store: companion, session: model.session, library: InstalledSources.library,
+                            tr: access.tr, locale: access.locale,
+                            incognito: access.privacy?.incognito == true)
+        } else if index == 3 {
             List {
                 Section {
                     Button { destination = .settings } label: { Label(access.tr("应用设置"), systemImage: "gearshape") }
@@ -745,14 +768,19 @@ private enum LibraryDestination {
                             } else { downloadRows(filtered, session: session) }
                         } else {
                             ForEach(filtered, id: \.libraryID) { work in
-                                VStack(alignment: .leading, spacing: 8) {
-                                    if let chapter = work.historyChapter,
-                                       ["comic","novel","video","voice","bundle"].contains(work.media), work.contentDomain != "live" {
-                                        Button(work.title) { open(work, chapter) }
-                                    } else if work.downloaded, !work.invalidDownload, !work.chapters.isEmpty,
-                                              ["comic","video","novel","bundle"].contains(work.media) {
-                                        chapterDisclosure(work, session: nil)
-                                    } else { Button(work.title) { showDetails(work) } }
+                                HStack(alignment: .top, spacing: 10) {
+                                    if let session = model.session {
+                                        HistoryCoverView(session: session, work: work, width: 60)
+                                    }
+                                    VStack(alignment: .leading, spacing: 8) {
+                                        if let chapter = work.historyChapter,
+                                           ["comic","novel","video","voice","bundle"].contains(work.media), work.contentDomain != "live" {
+                                            Button(work.title) { open(work, chapter) }
+                                        } else if work.downloaded, !work.invalidDownload, !work.chapters.isEmpty,
+                                                  ["comic","video","novel","bundle"].contains(work.media) {
+                                            chapterDisclosure(work, session: nil)
+                                        } else { Button(work.title) { showDetails(work) } }
+                                    }
                                 }.accessibilityElement(children: .contain)
                                  .modifier(HistoryRowMenu(enabled: index == 0, work: work, session: model.session,
                                                           offersInteractions: interactionSources.contains(work.source),

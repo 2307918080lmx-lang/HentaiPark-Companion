@@ -3,6 +3,13 @@ set -euo pipefail
 root="$PWD"
 out="$root/test"
 project="$root/clients/apple/Park.xcodeproj"
+if [ -z "${DEVELOPER_DIR:-}" ]; then
+  for candidate in /Applications/Xcode_26*.app/Contents/Developer; do
+    if [ -d "$candidate" ]; then DEVELOPER_DIR="$candidate"; fi
+  done
+  export DEVELOPER_DIR
+fi
+echo "DEVELOPER_DIR=${DEVELOPER_DIR:-default}"
 version=$(node tools/platform_build.mjs metadata)
 name=$(sed -n 's/^version=//p' <<< "$version")
 number=$(sed -n 's/^build_number=//p' <<< "$version")
@@ -28,16 +35,12 @@ test "$(/usr/libexec/PlistBuddy -c 'Print UIDeviceFamily:1' "$ios/Info.plist")" 
 ditto "$ios" "$out/apple-payload/Payload/HentaiPark.app"
 ditto -c -k --keepParent "$out/apple-payload/Payload" "$out/distribution/$prefix-ios-arm64-unsigned.ipa"
 
-build_app macOS ARCHS='arm64 x86_64' ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=
-mac="$derived/Build/Products/Release/HentaiPark.app"
-lipo "$mac/Contents/MacOS/HentaiPark" -verify_arch arm64 x86_64
-codesign --verify --deep --strict "$mac"
-test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$mac/Contents/Info.plist")" = "$name"
-test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "$mac/Contents/Info.plist")" = "$number"
-ditto -c -k --keepParent "$mac" "$out/distribution/$prefix-macos-universal-adhoc.zip"
+# Personal iOS-only build: the macOS universal build is not part of this fork's
+# deliverable. Upstream builds both targets; skipping macOS keeps the CI run
+# comfortably inside the workflow timeout.
 (
   cd "$out/distribution"
-  for package in *.ipa *.zip; do
+  for package in *.ipa; do
     shasum -a 256 "$package" > "$package.sha256"
   done
 )

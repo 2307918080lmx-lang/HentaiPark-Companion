@@ -1,6 +1,53 @@
 import ParkCore
 import SwiftUI
 
+/// Cover for a history row. `LibraryWork` itself does not carry a cover URL;
+/// the summary written when the work was viewed holds it. Load lazily for the
+/// discovery "继续看" rows, or pass the batch-fetched descriptor from the
+/// history sheet to avoid one query per row.
+@MainActor struct HistoryCoverView: View {
+    let session: ProgressSession
+    let work: LibraryWork
+    var descriptor: ProgressSession.StoredCoverDescriptor? = nil
+    var width: CGFloat = 60
+    @State private var fetched: ProgressSession.StoredCoverDescriptor?
+    @Environment(\.colorScheme) private var scheme
+
+    private var info: ProgressSession.StoredCoverDescriptor? { descriptor ?? fetched }
+    private var aspect: CGFloat {
+        ParkAspect.clamped(info?.coverAspect ?? Double(ParkAspect.defaultAspect(
+            mediaType: work.media, category: work.contentDomain)))
+    }
+    private var placeholder: String {
+        ParkAspect.placeholderSymbol(mediaType: work.media, category: work.contentDomain)
+    }
+
+    var body: some View {
+        Group {
+            if let info {
+                ParkCoverImage(session: session, source: work.source, address: info.address,
+                               aspect: aspect, placeholder: placeholder, coverBlurred: info.blurred,
+                               maxDecodeSize: 360)
+            } else {
+                Color.clear
+                    .aspectRatio(aspect, contentMode: .fit)
+                    .overlay {
+                        Image(systemName: placeholder)
+                            .font(.title3)
+                            .foregroundColor(ParkPalette.onSurfaceVariant(scheme).opacity(0.65))
+                    }
+                    .background(ParkPalette.surfaceHigh(scheme))
+                    .clipShape(RoundedRectangle(cornerRadius: ParkRadii.small, style: .continuous))
+            }
+        }
+        .frame(width: width)
+        .task(id: work.source + "|" + work.workId + "|" + (descriptor == nil ? "load" : "fixed")) {
+            guard descriptor == nil else { fetched = nil; return }
+            if let found = try? await session.storedCovers(for: [work]) { fetched = found[work.libraryID] }
+        }
+    }
+}
+
 @MainActor struct HistoryRowMenu: ViewModifier {
     let enabled: Bool
     let work: LibraryWork
@@ -397,6 +444,7 @@ enum HistoryVisible {
     @Environment(\.dismiss) private var dismiss
     @State private var works = [LibraryWork]()
     @State private var positions = [LibraryWorkID: HistoryPosition]()
+    @State private var covers = [LibraryWorkID: ProgressSession.StoredCoverDescriptor]()
     @State private var scope: Scope
     @State private var source: String?
     @State private var sourceDomains = [String: String]()
@@ -411,6 +459,7 @@ enum HistoryVisible {
     @State private var removal = [LibraryWork]()
     @State private var confirming = false
     @State private var revision = 0
+    @State private var suppressNextHistoryChange = false
 
     init(session: ProgressSession, locale: String, incognito: Bool, tr: @escaping (String) -> String,
          scope: Scope = .all, resume: @escaping (LibraryWork, String) -> Void) {
@@ -530,18 +579,24 @@ enum HistoryVisible {
         #endif
         .disabled(busy)
         .interactiveDismissDisabled(selecting || busy || target != nil)
-        .onReceive(NotificationCenter.default.publisher(for: .parkHistoryChanged)) { _ in revision += 1 }
+        .onReceive(NotificationCenter.default.publisher(for: .parkHistoryChanged)) { _ in
+            // Clearing history updates the local arrays immediately; don't reload
+            // the whole library and its covers just to show what was removed.
+            if suppressNextHistoryChange { suppressNextHistoryChange = false }
+            else { revision += 1 }
+        }
         .task(id: revision) {
             do {
                 let rows = try await session.libraryWorks().filter { $0.historyMs != nil }
                 let savedPositions = try await session.historyPositionsByWork()
+                let savedCovers = (try? await session.storedCovers(for: rows)) ?? [:]
                 let layout = try await session.historyGrid()
                 var domains = [String: String]()
                 if let library = InstalledSources.library, let sites = try? await session.installedSites(library) {
                     for site in sites { domains[site.key] = site.category }
                 }
                 try Task.checkCancellation()
-                sourceDomains = domains; works = rows; positions = savedPositions; grid = layout; failed = false
+                sourceDomains = domains; works = rows; positions = savedPositions; covers = savedCovers; grid = layout; failed = false
                 selected.formIntersection(rows.map(\.libraryID))
             } catch { if !Task.isCancelled { failed = true } }
             if !Task.isCancelled { loading = false }
@@ -550,11 +605,23 @@ enum HistoryVisible {
             Button(tr("取消"), role: .cancel) { removal.removeAll() }
             Button(tr("删除"), role: .destructive) {
                 let snapshot = removal
+                let removedIDs = Set(snapshot.map(\.libraryID))
+                works.removeAll { removedIDs.contains($0.libraryID) }
+                for id in removedIDs { positions.removeValue(forKey: id); covers.removeValue(forKey: id) }
+                selected.subtract(removedIDs)
+                removal.removeAll()
+                suppressNextHistoryChange = true
                 busy = true
                 Task {
-                    defer { busy = false; removal.removeAll() }
-                    do { try await session.removeHistory(snapshot); clearSelection() }
-                    catch { failed = true }
+                    defer { busy = false }
+                    do {
+                        try await session.removeHistory(snapshot)
+                        clearSelection()
+                    } catch {
+                        suppressNextHistoryChange = false
+                        failed = true
+                        revision += 1
+                    }
                 }
             }
         } message: {
@@ -564,14 +631,16 @@ enum HistoryVisible {
 
     private func row(_ work: LibraryWork) -> some View {
         let chapter = ProgressSession.historyResumeChapter(work, positions[work.libraryID])
-        return HStack {
+        return HStack(alignment: .top, spacing: 10) {
             Button {
                 if selecting { mark(work) }
                 else if (grid || work.source == "tavern-session"), let chapter { resume(work, chapter) }
                 else { target = work }
             } label: {
-              HStack {
+              HStack(alignment: .top, spacing: 10) {
                 if selecting { Image(systemName: selected.contains(work.libraryID) ? "checkmark.circle.fill" : "circle") }
+                HistoryCoverView(session: session, work: work, descriptor: covers[work.libraryID],
+                                 width: grid ? 80 : 60)
                 VStack(alignment: .leading) {
                     Text(work.title)
                     Text(work.source).font(.caption).foregroundColor(.secondary)

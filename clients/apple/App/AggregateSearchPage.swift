@@ -1,6 +1,7 @@
 import ParkCore
 import SwiftUI
 
+// Companion AI customization build checkpoint.
 @MainActor struct AggregateSearchPage: View {
   let session: ProgressSession
   let locale: String
@@ -75,13 +76,6 @@ import SwiftUI
         SourceResults(session:session,library:library,site:target.site,locale:locale,incognito:incognito,tr:tr,
                       startingTag:DetailSearchTag(name:target.word),close:{suggestedRoute=nil})
           .id([target.site.key,target.word])
-      }else if let selected, let library = InstalledSources.library {
-        if metadataOnly {
-          ReferenceDetailPage(session: session, library: library, site: selected.site, id: selected.item.id, locale:locale,incognito:incognito,domain:domain,tr: tr) { self.selected = nil }
-        } else { SiteDetails(session: session, library: library, site: selected.site, workId: selected.item.id,
-                    preview: selected.item, locale: locale, incognito: incognito, tr: tr) {
-          self.selected = nil
-        } }
       } else {
         VStack(alignment: .leading) {
           HStack {
@@ -179,20 +173,31 @@ import SwiftUI
                   HStack {
                     Button(word) { query = word; submit() }
                     Spacer()
-                    Button(role: .destructive) { editHistory(.remove(term: word)) } label: {
+                    Button(role: .destructive) {
+                      history.removeAll { $0 == word }
+                      editHistory(.remove(term: word))
+                    } label: {
                       Image(systemName: "trash").accessibilityLabel(tr("删除") + " " + word)
                     }
                   }.buttonStyle(.borderless)
                 }
-                Button(tr("清空"),role: .destructive) { editHistory(.clear) }
+                Button(tr("清空"),role: .destructive) { history = []; editHistory(.clear) }
               }
             }
             ForEach(rows.filter { group == nil || $0.id == group }) { row in
               Section(header: Text(row.site.name ?? row.site.key)) {
                 let visible=row.items.filter{!hidePreviews || !$0.onlyPreviews}
                 ForEach(visible) { item in
-                  if metadataOnly ? row.site.metadataDetail : row.site.detail { Button(item.title) { selected = (row.site, item) } }
-                  else { Text(item.title) }
+                  let clickable = metadataOnly ? row.site.metadataDetail : row.site.detail
+                  if clickable {
+                    Button { selected = (row.site, item) } label: {
+                      SearchResultCard(session: session, site: row.site, item: item, showsDisclosure: true)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("search-result:" + row.id + ":" + item.id)
+                  } else {
+                    SearchResultCard(session: session, site: row.site, item: item, showsDisclosure: false)
+                  }
                 }
                 if row.busy { ProgressView() }
                 else if let error = row.error {
@@ -215,6 +220,10 @@ import SwiftUI
       let key=referenceKey;choices=[];choicesFor=[]
       guard let word=key.first,let lib=InstalledSources.library else{return}
       do{
+        // Typing should not synchronously walk every installed manifest on
+        // each keystroke. Wait for a short pause, then recognize the link/id.
+        try await Task.sleep(nanoseconds: 300_000_000)
+        guard key==referenceKey else{return}
         let matches=try await session.recognizedSearchWorks(lib,keyword:word,category:domain,linksOnly:false)
         try Task.checkCancellation();guard key==referenceKey else{return}
         choices=matches.map{WorkChoice(site:$0.0,work:$0.1)};choicesFor=key
@@ -338,6 +347,17 @@ import SwiftUI
       SearchTranslationPanel(session:session,library:InstalledSources.library,original:query.trimmingCharacters(in:.whitespacesAndNewlines),tr:tr,
                              close:{translatePrompt=false},accepted:{words in translatePrompt=false;submit(translations:words)})
     }
+    .parkDetailCover(isPresented: Binding(get: { selected != nil }, set: { if !$0 { selected = nil } })) {
+      if let selected, let library = InstalledSources.library {
+        if metadataOnly {
+          ReferenceDetailPage(session: session, library: library, site: selected.site, id: selected.item.id,
+                              locale: locale, incognito: incognito, domain: domain, tr: tr) { self.selected = nil }
+        } else {
+          SiteDetails(session: session, library: library, site: selected.site, workId: selected.item.id,
+                      preview: selected.item, locale: locale, incognito: incognito, tr: tr) { self.selected = nil }
+        }
+      }
+    }
   }
 
   private func setReveal(_ flag:Bool){
@@ -368,6 +388,80 @@ import SwiftUI
     revision += 1
   }
   private func statusReset(){if referenceError{referenceError=false;status=nil}}
+}
+
+/// 聚合搜索结果原先只有标题；封面通过站点图片通道加载，沿用代理、缓存、来源校验与模糊封面设置。
+@MainActor private struct SearchResultCard: View {
+  let session: ProgressSession
+  let site: InstalledSite
+  let item: SiteWork
+  let showsDisclosure: Bool
+  @Environment(\.colorScheme) private var scheme
+
+  private var coverAspect: CGFloat {
+    ParkAspect.clamped(item.coverAspect ?? Double(ParkAspect.defaultAspect(
+      mediaType: item.mediaKind ?? site.mediaType, category: site.category)))
+  }
+
+  private var tagLine: String? {
+    guard let tags = item.tags?.filter({ !$0.isEmpty }).prefix(4), !tags.isEmpty else { return nil }
+    return tags.joined(separator: " · ")
+  }
+
+  var body: some View {
+    HStack(alignment: .top, spacing: 12) {
+      ParkCoverImage(
+        session: session, source: site.key, address: item.cover ?? "",
+        aspect: coverAspect,
+        placeholder: ParkAspect.placeholderSymbol(
+          mediaType: item.mediaKind ?? site.mediaType, category: site.category),
+        coverBlurred: item.coverBlurred == true, duration: item.duration,
+        maxDecodeSize: 360
+      )
+      .frame(width: 92)
+
+      VStack(alignment: .leading, spacing: 4) {
+        Text(item.title)
+          .font(.subheadline.weight(.medium))
+          .foregroundColor(ParkPalette.onSurface(scheme))
+          .lineLimit(3)
+          .multilineTextAlignment(.leading)
+        if let subtitle = item.subtitle, !subtitle.isEmpty {
+          Text(subtitle)
+            .font(.caption)
+            .foregroundColor(ParkPalette.onSurfaceVariant(scheme))
+            .lineLimit(2)
+            .multilineTextAlignment(.leading)
+        }
+        HStack(spacing: 8) {
+          if let authors = item.authors?.filter({ !$0.isEmpty }).prefix(2), !authors.isEmpty {
+            Text(authors.joined(separator: " / ")).lineLimit(1)
+          }
+          if let pages = item.pageCount { Text("\(pages)P").monospacedDigit() }
+          if let rating = item.rating { Text(String(format: "★ %.1f", rating)).monospacedDigit() }
+        }
+        .font(.caption2)
+        .foregroundColor(ParkPalette.onSurfaceVariant(scheme))
+        if let tagLine {
+          Text(tagLine)
+            .font(.caption2)
+            .foregroundColor(ParkPalette.onSurfaceVariant(scheme))
+            .lineLimit(2)
+            .multilineTextAlignment(.leading)
+        }
+      }
+      .frame(maxWidth: .infinity, alignment: .leading)
+
+      if showsDisclosure {
+        Image(systemName: "chevron.right")
+          .font(.caption.weight(.semibold))
+          .foregroundColor(ParkPalette.onSurfaceVariant(scheme).opacity(0.7))
+          .padding(.top, 4)
+      }
+    }
+    .contentShape(Rectangle())
+    .padding(.vertical, 3)
+  }
 }
 
 @MainActor struct SearchTranslationPanel:View {

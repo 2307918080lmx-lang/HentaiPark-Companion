@@ -967,29 +967,33 @@ enum SourceResultsMerge {
   }
 
   var body: some View {
-    Group {
+    VStack(alignment: .leading) {
+      headerBar
+      if (site.search == true || referenceDomain != nil && site.metadataSearch) && startingLink == nil {
+        HStack {
+          TextField(tr("搜索"), text: $input).onSubmit(submit)
+            .accessibilityIdentifier("site-keyword")
+          Button(tr("搜索"), action: submit)
+        }.padding(.horizontal)
+      }
+      controlsBar
+      if let randomError { Text(tr(randomError)).font(.caption) }
+      resultsList
+    }
+    .parkDetailCover(isPresented: Binding(get: { selected != nil || randomTarget != nil }, set: {
+      if !$0 { selected = nil; randomTarget = nil }
+    })) {
       if let target = selected?.id ?? randomTarget {
         if referenceDomain != nil {
-          ReferenceDetailPage(session: session, library: library, site: site, id: target, locale:locale, incognito:incognito, domain:referenceDomain, tr: tr) {
+          ReferenceDetailPage(session: session, library: library, site: site, id: target, locale: locale,
+                              incognito: incognito, domain: referenceDomain, tr: tr) {
             selected = nil; randomTarget = nil
           }.id(target)
-        } else { SiteDetails(
-          session: session, library: library, site: site, workId: target,
-          preview: selected, locale: locale, incognito: incognito, tr: tr
-        ) { selected = nil; randomTarget = nil }.id(target) }
-      } else {
-        VStack(alignment: .leading) {
-          headerBar
-          if (site.search == true || referenceDomain != nil && site.metadataSearch) && startingLink == nil {
-            HStack {
-              TextField(tr("搜索"), text: $input).onSubmit(submit)
-                .accessibilityIdentifier("site-keyword")
-              Button(tr("搜索"), action: submit)
-            }.padding(.horizontal)
-          }
-          controlsBar
-          if let randomError { Text(tr(randomError)).font(.caption) }
-          resultsList
+        } else {
+          SiteDetails(session: session, library: library, site: site, workId: target,
+                      preview: selected, locale: locale, incognito: incognito, tr: tr) {
+            selected = nil; randomTarget = nil
+          }.id(target)
         }
       }
     }

@@ -172,7 +172,7 @@ public actor AggregateSearch {
   }
 
   private func schedule() {
-    while !closed && running.count < 6 && !pending.isEmpty {
+    while !closed && running.count < 8 && !pending.isEmpty {
       let id = pending.removeFirst()
       guard let row = rows[id] else { continue }
       running[id] = Task { await fetch(row) }
