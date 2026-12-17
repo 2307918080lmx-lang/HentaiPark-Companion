@@ -12,6 +12,12 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 APPLE = ROOT / 'clients/apple'
 CARGO = ROOT / 'build/rust'
+# The default toolchain on GitHub's macOS-15 image is Xcode 16.4. Prefer an
+# installed Xcode 26 toolchain so the Liquid Glass APIs are available at
+# compile time; older toolchains still get the material fallback in the app.
+_developers = [p for p in sorted(Path('/Applications').glob('Xcode_26*.app/Contents/Developer')) if p.is_dir()]
+if _developers:
+    os.environ.setdefault('DEVELOPER_DIR', str(_developers[-1]))
 SLICES = {
     'iphoneos': ('aarch64-apple-ios',),
 }

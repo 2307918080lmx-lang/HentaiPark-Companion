@@ -3,6 +3,13 @@ set -euo pipefail
 root="$PWD"
 out="$root/test"
 project="$root/clients/apple/Park.xcodeproj"
+if [ -z "${DEVELOPER_DIR:-}" ]; then
+  for candidate in /Applications/Xcode_26*.app/Contents/Developer; do
+    if [ -d "$candidate" ]; then DEVELOPER_DIR="$candidate"; fi
+  done
+  export DEVELOPER_DIR
+fi
+xcodebuild -version | head -1
 version=$(node tools/platform_build.mjs metadata)
 name=$(sed -n 's/^version=//p' <<< "$version")
 number=$(sed -n 's/^build_number=//p' <<< "$version")
