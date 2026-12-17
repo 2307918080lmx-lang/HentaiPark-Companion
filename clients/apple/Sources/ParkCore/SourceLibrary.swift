@@ -1,5 +1,8 @@
 import CoreFoundation
 import Foundation
+#if canImport(CFNetwork)
+import CFNetwork
+#endif
 
 public struct PlaybackPageError: Error {
   public let page: PlaybackConfirmation
@@ -22,6 +25,34 @@ public final class SourceLibrary: BundledScripts, @unchecked Sendable {
       return nil
     }
     return try? Data(contentsOf: resources.appendingPathComponent(name))
+  }
+
+  /// The Rust transport opens raw TCP connections, so it does not inherit the
+  /// system HTTP proxy the way URLSession/WKWebView do. When the user has not
+  /// entered an in-app proxy, mirror the enabled system HTTP(S) proxy here.
+  /// Explicit in-app configuration always wins.
+  private static func systemHTTPProxyAddress() -> String {
+    #if canImport(CFNetwork)
+    guard let unmanaged = CFNetworkCopySystemProxySettings() else { return "" }
+    guard let settings = unmanaged.takeRetainedValue() as? [String: Any] else { return "" }
+    func value(_ key: CFString) -> Any? { settings[key as String] }
+    let httpOn = value(kCFNetworkProxiesHTTPEnable) as? Bool ?? false
+    let httpsOn = value(kCFNetworkProxiesHTTPSEnable) as? Bool ?? false
+    let httpHost = (value(kCFNetworkProxiesHTTPProxy) as? String) ?? ""
+    let httpsHost = (value(kCFNetworkProxiesHTTPSProxy) as? String) ?? ""
+    let httpPort = (value(kCFNetworkProxiesHTTPPort) as? Int) ?? 0
+    let httpsPort = (value(kCFNetworkProxiesHTTPSPort) as? Int) ?? 0
+    let useHTTP = httpOn && !httpHost.isEmpty && httpPort > 0
+    let useHTTPS = httpsOn && !httpsHost.isEmpty && httpsPort > 0
+    guard useHTTP || useHTTPS else { return "" }
+    let host = (useHTTP ? httpHost : httpsHost).trimmingCharacters(in: .whitespacesAndNewlines)
+    let port = useHTTP ? httpPort : httpsPort
+    guard !host.isEmpty, port > 0, port <= 65535, !host.contains(":"),
+          !host.unicodeScalars.contains(where: { CharacterSet.controlCharacters.contains($0) }) else { return "" }
+    return "\(host):\(port)"
+    #else
+    return ""
+    #endif
   }
 
   func bundledSites() throws -> [(String, String)] {
@@ -50,10 +81,12 @@ public final class SourceLibrary: BundledScripts, @unchecked Sendable {
     defer { lock.unlock() }
     struct Network: Decodable { let proxy: String? }
     let setting = directory.appendingPathComponent("park/settings.json")
-    let proxy: String
+    let configuredProxy: String
     do {
-      proxy = try JSONDecoder().decode(Network.self, from: Data(contentsOf: setting)).proxy ?? ""
-    } catch let error as CocoaError where error.code == .fileReadNoSuchFile { proxy = "" }
+      configuredProxy = try JSONDecoder().decode(Network.self, from: Data(contentsOf: setting)).proxy ?? ""
+    } catch let error as CocoaError where error.code == .fileReadNoSuchFile { configuredProxy = "" }
+    let proxy = configuredProxy.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+      ? Self.systemHTTPProxyAddress() : configuredProxy
     if let active, active.directory == directory, active.proxy == proxy { return active.service }
     try FileManager.default.createDirectory(at: cache, withIntermediateDirectories: true)
     let script = try String(
@@ -61,7 +94,7 @@ public final class SourceLibrary: BundledScripts, @unchecked Sendable {
     let index = try String(
       contentsOf: resources.appendingPathComponent("index.json"), encoding: .utf8)
     let service: SourceService
-    if let browser = AppleSourceBrowser(proxy: proxy) {
+    if let browser = AppleSourceBrowser(proxy: configuredProxy) {
       service = try SourceService.newWithBrowser(
         support: directory.path, cacheDirectory: cache.path, polyfills: script, proxy: proxy,
         systemRoots: [], browser: browser)
@@ -882,23 +915,36 @@ extension ProgressSession {
   ) async throws -> String {
     let root = directory
     let stage: AppleReadStage = confirmation == nil ? .read : .retry
-    await AppleRuntimeDiagnostics.shared.record(root, stage: stage, outcome: .started)
-    do {
-      let raw: String = try await run { _, request in
-      if let confirmation { return try confirmation.readAgain(request: request) }
-      let service = try library.service(directory: root, request: request)
-      let response = try service.browse(
-        source: site, method: method, arguments: arguments, request: request)
-      if let content = response.content { return content }
-      if let page = response.confirmation { throw SiteReadError.confirmation(page) }
-      throw SiteReadError.malformed
+    // Proxy links occasionally drop an idle TLS connection right as a read
+    // starts. All callers of siteRead perform read-only browse operations, so
+    // one short retry is safe and avoids surfacing a transient failure as an
+    // empty or permanently broken site row.
+    for attempt in 1...2 {
+      await AppleRuntimeDiagnostics.shared.record(root, stage: stage, outcome: .started)
+      do {
+        let raw: String = try await run { _, request in
+          if let confirmation { return try confirmation.readAgain(request: request) }
+          let service = try library.service(directory: root, request: request)
+          let response = try service.browse(
+            source: site, method: method, arguments: arguments, request: request)
+          if let content = response.content { return content }
+          if let page = response.confirmation { throw SiteReadError.confirmation(page) }
+          throw SiteReadError.malformed
+        }
+        await AppleRuntimeDiagnostics.shared.record(root, stage: stage, outcome: .success)
+        return raw
+      } catch {
+        await AppleRuntimeDiagnostics.shared.record(root, stage: stage, outcome: AppleReadOutcome(error:error))
+        let retryable = attempt == 1 && confirmation == nil
+          && !(error is CancellationError) && !(error is SiteReadError) && !Task.isCancelled
+        if retryable {
+          try? await Task.sleep(nanoseconds: 300_000_000)
+          if !Task.isCancelled { continue }
+        }
+        throw error
       }
-      await AppleRuntimeDiagnostics.shared.record(root, stage: stage, outcome: .success)
-      return raw
-    } catch {
-      await AppleRuntimeDiagnostics.shared.record(root, stage: stage, outcome: AppleReadOutcome(error:error))
-      throw error
     }
+    throw SiteReadError.malformed
   }
 
   public func contentLink(_ library: SourceLibrary, source: InstalledSite, address: String,

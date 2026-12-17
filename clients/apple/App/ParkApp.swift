@@ -408,7 +408,7 @@ private struct ScreenCapture: UIViewRepresentable {
 }
 #endif
 
-private let librarySections = ["发现", "收藏", "下载", "我的"]
+private let librarySections = ["发现", "收藏", "下载", "我的", "AI"]
 
 @MainActor
 private final class LibraryModel: ObservableObject {
@@ -465,6 +465,7 @@ private enum LibraryDestination {
     @State private var homeRefresh = 0
     @State private var interactionSources = Set<String>()
     @StateObject private var siteDisplayOrder = SiteDisplayOrder()
+    @StateObject private var companion = CompanionAIStore()
     @Binding var group: Int
     @State private var retry = 0
     @Binding var destination: LibraryDestination?
@@ -479,7 +480,7 @@ private enum LibraryDestination {
     @State private var showingComicExports = false
     @State private var scheduledBackupFailed = false
     private let labels = librarySections
-    private let symbols = ["safari", "heart", "arrow.down.circle", "person.crop.circle"]
+    private let symbols = ["safari", "heart", "arrow.down.circle", "person.crop.circle", "sparkles"]
     @Environment(\.sizeCategory) private var textSize
     @Environment(\.scenePhase) private var phase
     #if os(iOS)
@@ -646,7 +647,11 @@ private enum LibraryDestination {
     }
 
     @ViewBuilder private func section(_ index: Int) -> some View {
-        if index == 3 {
+        if index == 4 {
+            CompanionAIView(store: companion, session: model.session, library: InstalledSources.library,
+                            tr: access.tr, locale: access.locale,
+                            incognito: access.privacy?.incognito == true)
+        } else if index == 3 {
             List {
                 Section {
                     Button { destination = .settings } label: { Label(access.tr("应用设置"), systemImage: "gearshape") }

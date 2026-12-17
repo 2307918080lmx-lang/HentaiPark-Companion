@@ -227,6 +227,28 @@ extension View {
     func parkToastHost() -> some View {
         modifier(ParkToastHost())
     }
+
+    /// Uses the system Liquid Glass material on iOS/macOS 26+, with the
+    /// pre-existing thin-material treatment as the fallback for older systems.
+    @ViewBuilder
+    func parkGlass<S: Shape>(in shape: S) -> some View {
+        if #available(iOS 26.0, macOS 26.0, *) {
+            self.glassEffect(.regular, in: shape)
+        } else {
+            self.background(.ultraThinMaterial, in: shape)
+                .overlay(shape.stroke(Color.white.opacity(0.18), lineWidth: 0.7))
+        }
+    }
+
+    @ViewBuilder
+    func parkGlassCard(cornerRadius: CGFloat = ParkRadii.large) -> some View {
+        self.parkGlass(in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+    }
+
+    @ViewBuilder
+    func parkGlassCapsule() -> some View {
+        self.parkGlass(in: Capsule(style: .continuous))
+    }
 }
 
 // MARK: - Aspect Ratio, Formatting & Layout Helpers
