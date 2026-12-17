@@ -1,0 +1,1952 @@
+{
+  "name": "HentaiPark 官方源",
+  "apiVersion": 2,
+  "sources": [
+    {
+      "key": "chub",
+      "name": "Chub AI",
+      "version": "0.0.4",
+      "description": "角色卡与世界书",
+      "category": "tavern",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/chub.js",
+      "sha256": "28b2d343522e2cde3ae1806841378fc4ee4833a1b17ba2844535d5ba262bd18e",
+      "apiVersion": 2,
+      "minAppVersion": "0.14.0"
+    },
+    {
+      "key": "character_tavern",
+      "name": "Character Tavern",
+      "version": "0.0.4",
+      "description": "角色卡",
+      "category": "tavern",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/character_tavern.js",
+      "sha256": "46aa92303d41bdfe5c1601beebb8aae7ad2c205ebd75a092f13290176e168858",
+      "apiVersion": 2,
+      "minAppVersion": "0.14.0"
+    },
+    {
+      "key": "risu_realm",
+      "name": "RisuRealm",
+      "version": "0.0.5",
+      "description": "匿名角色卡与世界书",
+      "category": "tavern",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/risu_realm.js",
+      "sha256": "02b025516e9dd6de40bad83d595ebe5656358af42af9be4b7d8b235dac0a3cc5",
+      "apiVersion": 2,
+      "minAppVersion": "0.14.0"
+    },
+    {
+      "key": "hentaiasmr",
+      "name": "Hentai ASMR",
+      "version": "0.0.5",
+      "description": "中文配音与汉化同人音声，支持多轨字幕",
+      "category": "asmr",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/hentaiasmr.js",
+      "sha256": "498ac6dfd2fc2afd9b7b8a19b9173b47c3a0819c41c5553bd69431282be0d42b",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "asmrhoney",
+      "name": "ASMRHoney",
+      "version": "0.0.5",
+      "description": "中文与多语 ASMR 音视频，支持创作者和标签筛选",
+      "category": "asmr",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/asmrhoney.js",
+      "sha256": "40e4b7136087a5e0cc8de627b97f969633fdec3ff21c6e06b164eb9805ca64bc",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "literotica_audio",
+      "name": "Literotica Audio",
+      "version": "0.0.3",
+      "description": "英语原创音声与有声故事，支持排行和搜索",
+      "category": "asmr",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/literotica_audio.js",
+      "sha256": "63cbb5cf91bf041822b04b49de76ae00a0c5f42c10720d4c52db5c26fe0a4635",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "jasmr",
+      "name": "JASMR",
+      "version": "0.0.3",
+      "description": "日语同人音声与视频，外挂字幕暂不可用",
+      "category": "asmr",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/jasmr.js",
+      "sha256": "125bcfc35d58645e417bc588915c981590875b2dc4dfc3ff0b336fe5114dba70",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "asmrgay",
+      "name": "ASMR Gay",
+      "version": "0.0.4",
+      "description": "中文及汉化音声归档，支持多层目录与搜索",
+      "category": "asmr",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/asmrgay.js",
+      "sha256": "6aa64b180fd37d559bcc16e20541c3f06021bff34dea5299eef91b342891e9ca",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.3"
+    },
+    {
+      "key": "asmrmoon",
+      "name": "ASMR Moon",
+      "version": "0.0.4",
+      "description": "中文、日韩与英语音声归档，支持多层目录与搜索",
+      "category": "asmr",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/asmrmoon.js",
+      "sha256": "9f2a4039cd8b910594bae192ad09eb375bd6a9575bd5b75afa9436937406f362",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.3"
+    },
+    {
+      "key": "eroasmr",
+      "name": "EroASMR",
+      "version": "0.0.4",
+      "description": "真人 ASMR 视频，支持浏览和搜索",
+      "category": "asmr",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/eroasmr.js",
+      "sha256": "ab6d724e9c90ed08943c3d71ef55c3cc72a6f4454cd394d9a220ce32cf92c725",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "feedheiliao",
+      "name": "黑料网",
+      "version": "0.0.12",
+      "description": "吃瓜图文，支持分类、标签、搜索与视频",
+      "i18n": {
+        "zh-Hant": {
+          "黑料网": "黑料網"
+        },
+        "ja": {
+          "黑料网": "黒料網"
+        },
+        "ko": {
+          "黑料网": "헤이랴오"
+        },
+        "en": {
+          "黑料网": "Heiliao"
+        },
+        "es": {
+          "黑料网": "Heiliao"
+        },
+        "ru": {
+          "黑料网": "Heiliao"
+        },
+        "ar": {
+          "黑料网": "Heiliao"
+        }
+      },
+      "category": "feed",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/feedheiliao.js",
+      "sha256": "3a9606c8fc754f6f79305071d6a83b662a5aa851cb6197090f836a1d69029877",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "feedmrds",
+      "name": "每日大赛",
+      "version": "0.0.12",
+      "description": "吃瓜图文，支持分类、标签、搜索与视频",
+      "i18n": {
+        "zh-Hant": {
+          "每日大赛": "每日大賽"
+        },
+        "ja": {
+          "每日大赛": "毎日大賽"
+        },
+        "ko": {
+          "每日大赛": "매일대회"
+        },
+        "en": {
+          "每日大赛": "MRDS"
+        },
+        "es": {
+          "每日大赛": "MRDS"
+        },
+        "ru": {
+          "每日大赛": "MRDS"
+        },
+        "ar": {
+          "每日大赛": "MRDS"
+        }
+      },
+      "category": "feed",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/feedmrds.js",
+      "sha256": "cc475cbe98eebefa0baf89b97e0e3c0ba336b17d2b65945a5669817f5a4adfec",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "feed51cg",
+      "name": "51吃瓜网",
+      "version": "0.0.12",
+      "description": "吃瓜图文，支持分类、标签、搜索与视频",
+      "i18n": {
+        "zh-Hant": {
+          "51吃瓜网": "51吃瓜網"
+        },
+        "ja": {
+          "51吃瓜网": "51吃瓜網"
+        },
+        "ko": {
+          "51吃瓜网": "51CG"
+        },
+        "en": {
+          "51吃瓜网": "51CG"
+        },
+        "es": {
+          "51吃瓜网": "51CG"
+        },
+        "ru": {
+          "51吃瓜网": "51CG"
+        },
+        "ar": {
+          "51吃瓜网": "51CG"
+        }
+      },
+      "category": "feed",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/feed51cg.js",
+      "sha256": "9d19e1517072647f91652fecc94168d47d4f0cc4594975c7fda3c3a9acc9f911",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "pixibb",
+      "name": "PixiBB",
+      "version": "0.0.9",
+      "description": "Cosplay 与写真图集，支持推荐、分类与搜索",
+      "i18n": {
+        "zh-Hant": {
+          "PixiBB": "PixiBB"
+        },
+        "ja": {
+          "PixiBB": "PixiBB"
+        },
+        "ko": {
+          "PixiBB": "PixiBB"
+        },
+        "en": {
+          "PixiBB": "PixiBB"
+        },
+        "es": {
+          "PixiBB": "PixiBB"
+        },
+        "ru": {
+          "PixiBB": "PixiBB"
+        },
+        "ar": {
+          "PixiBB": "PixiBB"
+        }
+      },
+      "category": "gallery",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/pixibb.js",
+      "sha256": "1090315ba7f1553ba5c10b40f6117a3d2b326a81628d9a3d2a35cf2f63573160",
+      "apiVersion": 2,
+      "minAppVersion": "0.9.2"
+    },
+    {
+      "key": "xiuren",
+      "name": "秀人网",
+      "version": "0.0.9",
+      "description": "工作室写真图集，支持热门、模特搜索与整套阅读",
+      "i18n": {
+        "zh-Hant": {
+          "秀人网": "秀人網"
+        },
+        "ja": {
+          "秀人网": "秀人網"
+        },
+        "ko": {
+          "秀人网": "슈런"
+        },
+        "en": {
+          "秀人网": "XiuRen"
+        },
+        "es": {
+          "秀人网": "XiuRen"
+        },
+        "ru": {
+          "秀人网": "XiuRen"
+        },
+        "ar": {
+          "秀人网": "XiuRen"
+        }
+      },
+      "category": "gallery",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/xiuren.js",
+      "sha256": "9658fe6dc83623a3210662fea80255856d8d27bc2d91d412231eac3df2bfa6f5",
+      "apiVersion": 2,
+      "minAppVersion": "0.9.2"
+    },
+    {
+      "key": "pornpics",
+      "name": "PornPics",
+      "version": "0.0.12",
+      "description": "国际写真图集，支持评分榜、热门、搜索与整套原图阅读",
+      "category": "gallery",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/pornpics.js",
+      "sha256": "246cc86bef0ffde36895bad55abd3fba0de4c5ad9ab8c290310e2e58531137fe",
+      "apiVersion": 2,
+      "minAppVersion": "0.9.2"
+    },
+    {
+      "key": "cosplaytele",
+      "name": "CosplayTele",
+      "version": "0.0.7",
+      "description": "Cosplay 写真图集，支持热门、角色搜索与整套阅读",
+      "i18n": {
+        "zh-Hant": {
+          "CosplayTele": "CosplayTele"
+        },
+        "ja": {
+          "CosplayTele": "CosplayTele"
+        },
+        "ko": {
+          "CosplayTele": "CosplayTele"
+        },
+        "en": {
+          "CosplayTele": "CosplayTele"
+        },
+        "es": {
+          "CosplayTele": "CosplayTele"
+        },
+        "ru": {
+          "CosplayTele": "CosplayTele"
+        },
+        "ar": {
+          "CosplayTele": "CosplayTele"
+        }
+      },
+      "category": "gallery",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/cosplaytele.js",
+      "sha256": "612dd06bc134c5729639b634272bd4b5277d4bbec6371cd0301657fc24969b51",
+      "apiVersion": 2,
+      "minAppVersion": "0.9.2"
+    },
+    {
+      "key": "nudecosplay",
+      "name": "NudeCosplay",
+      "version": "0.0.7",
+      "description": "Cosplay 写真图集，支持总热门、月热门与周热门",
+      "i18n": {
+        "zh-Hant": {
+          "NudeCosplay": "NudeCosplay"
+        },
+        "ja": {
+          "NudeCosplay": "NudeCosplay"
+        },
+        "ko": {
+          "NudeCosplay": "NudeCosplay"
+        },
+        "en": {
+          "NudeCosplay": "NudeCosplay"
+        },
+        "es": {
+          "NudeCosplay": "NudeCosplay"
+        },
+        "ru": {
+          "NudeCosplay": "NudeCosplay"
+        },
+        "ar": {
+          "NudeCosplay": "NudeCosplay"
+        }
+      },
+      "category": "gallery",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/nudecosplay.js",
+      "sha256": "bcf96890d76a6ab39663e4c4b1bab11eddf9d2884c75e87d6a222e3a0136db73",
+      "apiVersion": 2,
+      "minAppVersion": "0.9.2"
+    },
+    {
+      "key": "danbooru",
+      "name": "Danbooru",
+      "version": "0.0.9",
+      "description": "二次元图片图集，保留站内安全、擦边与 R18 分级",
+      "category": "illustration",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/danbooru.js",
+      "sha256": "4e43bc7c4aec8875b4ae5cfd49fa026e74b48eb378ee7fa452aa45bac767f25c",
+      "apiVersion": 2,
+      "minAppVersion": "0.10.5"
+    },
+    {
+      "key": "yandere",
+      "name": "yande.re",
+      "version": "0.0.11",
+      "description": "成人插画图库，支持评分排序、搜索与原图",
+      "category": "illustration",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/yandere.js",
+      "sha256": "046b7dd0317ffc9289487ad8f7d052cee4713fc46d77d9ced60eda68823a9b27",
+      "apiVersion": 2,
+      "minAppVersion": "0.10.5"
+    },
+    {
+      "key": "gelbooru",
+      "name": "Gelbooru",
+      "version": "0.0.12",
+      "description": "成人美图画廊，支持评分排序、搜索与原图",
+      "category": "illustration",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/gelbooru.js",
+      "sha256": "dbcc91fe5e9664252a6ec69e257a4e64cb0344beba954dca7489bd012ca135e9",
+      "apiVersion": 2,
+      "minAppVersion": "0.10.5"
+    },
+    {
+      "key": "ehentai",
+      "name": "E-Hentai",
+      "version": "0.0.24",
+      "description": "历史最悠久的画廊站，标签体系完善；登录后可切换里站 ExHentai",
+      "category": "doujin",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/ehentai.js",
+      "sha256": "d21cd93370ef6e2a6d983d43503e60950073bc0740131a751ceb1f7071d1721d",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "jm",
+      "name": "禁漫天堂",
+      "version": "0.0.18",
+      "description": "中文本子与韩漫资源丰富，支持连载分话、自动切换线路与图片还原",
+      "i18n": {
+        "zh-Hant": {
+          "禁漫天堂": "禁漫天堂"
+        },
+        "ja": {
+          "禁漫天堂": "JMComic"
+        },
+        "ko": {
+          "禁漫天堂": "JMComic"
+        },
+        "en": {
+          "禁漫天堂": "JMComic"
+        },
+        "es": {
+          "禁漫天堂": "JMComic"
+        },
+        "ru": {
+          "禁漫天堂": "JMComic"
+        },
+        "ar": {
+          "禁漫天堂": "JMComic"
+        }
+      },
+      "category": "doujin",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/jm.js",
+      "sha256": "ce8b3cfd841091220e795cc8efeadecf9ad28ec1a0028ed6d9dcc43a9169d1bc",
+      "apiVersion": 2,
+      "minAppVersion": "0.9.2"
+    },
+    {
+      "key": "nhentai",
+      "name": "nhentai",
+      "version": "0.0.14",
+      "description": "海量同人志，官方 API，支持标签语法与语言过滤",
+      "category": "doujin",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/nhentai.js",
+      "sha256": "7e3ff343affbec716294e902ebe9264696c8dc37637d007fe76564206912a365",
+      "apiVersion": 2,
+      "minAppVersion": "0.10.5"
+    },
+    {
+      "key": "wnacg",
+      "name": "绅士漫画",
+      "version": "0.0.9",
+      "description": "汉化漫画与图集，支持多话合集和自动切换线路",
+      "i18n": {
+        "zh-Hant": {
+          "绅士漫画": "紳士漫畫"
+        },
+        "ja": {
+          "绅士漫画": "紳士漫画"
+        },
+        "ko": {
+          "绅士漫画": "WNACG"
+        },
+        "en": {
+          "绅士漫画": "WNACG"
+        },
+        "es": {
+          "绅士漫画": "WNACG"
+        },
+        "ru": {
+          "绅士漫画": "WNACG"
+        },
+        "ar": {
+          "绅士漫画": "WNACG"
+        }
+      },
+      "category": "doujin",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/wnacg.js",
+      "sha256": "1427cfae87e889deda3ccb89afed2afc68cb4c8c092a4a79748e76df416b81a3",
+      "apiVersion": 2,
+      "minAppVersion": "0.9.2"
+    },
+    {
+      "key": "pica",
+      "name": "哔咔漫画",
+      "version": "0.0.16",
+      "description": "分区丰富的老牌漫画社区，支持多话连载（需要账号）",
+      "i18n": {
+        "zh-Hant": {
+          "哔咔漫画": "嗶咔漫畫"
+        },
+        "ja": {
+          "哔咔漫画": "PicACG"
+        },
+        "ko": {
+          "哔咔漫画": "PicACG"
+        },
+        "en": {
+          "哔咔漫画": "PicACG"
+        },
+        "es": {
+          "哔咔漫画": "PicACG"
+        },
+        "ru": {
+          "哔咔漫画": "PicACG"
+        },
+        "ar": {
+          "哔咔漫画": "PicACG"
+        }
+      },
+      "category": "doujin",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/pica.js",
+      "sha256": "2774a29092882c13b7b5f0712cebd1b0cfa5f35a9d45ad3c58afad0b657a7a39",
+      "apiVersion": 2,
+      "minAppVersion": "0.9.2"
+    },
+    {
+      "key": "hanime1",
+      "name": "Hanime1",
+      "version": "0.0.12",
+      "description": "里番、泡面番与 3D 动画，支持多清晰度在线播放与下载",
+      "category": "anime",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/hanime1.js",
+      "sha256": "30a6eac961a726391027497433fd9b7b54e4b2056a2691fdcf3531b4044bece6",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "hanime",
+      "name": "Hanime.tv",
+      "version": "0.0.11",
+      "description": "里番目录、排行与搜索；支持应用内多清晰度播放",
+      "category": "anime",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/hanime.js",
+      "sha256": "9b11c15e585dd532686d36d35223a79cd17e08a51af6c623d99f12ba9d35e50b",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "rule34video",
+      "name": "Rule34Video",
+      "version": "0.0.12",
+      "description": "同人动画与游戏角色短片，支持评分榜、搜索和多清晰度 MP4",
+      "category": "anime",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/rule34video.js",
+      "sha256": "f48ab3180288a2333b95c1fd5c01ca9150cee955c2fa0e9ba08f134d62acd766",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "iwara",
+      "name": "Iwara",
+      "version": "0.0.7",
+      "description": "动画与创作视频，支持搜索、分级与多清晰度播放",
+      "category": "anime",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/iwara.js",
+      "sha256": "857b30d15ad1affa8339467567fcc58e77f12a69f6f4d553619c6b22ab55af68",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "hentaihaven",
+      "name": "HentaiHaven",
+      "version": "0.0.6",
+      "description": "里番目录、搜索与 HLS 播放",
+      "category": "anime",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/hentaihaven.js",
+      "sha256": "82db8d401885c41d595e9dabc569d108c2df4b2b7fdf2aea5a2d416455adf3de",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "missav",
+      "name": "MissAV",
+      "version": "0.0.15",
+      "description": "真人成人视频，支持多清晰度播放与安卓离线下载",
+      "category": "jav",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/missav.js",
+      "sha256": "ba6b359505464b83571a52685cbc971aee8db187cbfcb8a742f42d00f6361713",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "jable",
+      "name": "JableTV",
+      "version": "0.0.10",
+      "description": "JAV 视频，支持热门、搜索与 HLS 播放",
+      "category": "jav",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/jable.js",
+      "sha256": "84a556a3586725d97cb7620fb4d348b43ba2abcf830669d498a05d17c673e1a8",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "av123",
+      "name": "123AV",
+      "version": "0.0.15",
+      "description": "JAV 视频，支持推荐、热门、搜索与 HLS 播放",
+      "category": "jav",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/av123.js",
+      "sha256": "3370d53ab07458f0d11d4c490209047ed09a711ff9617c44a2558caeeba83803",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "supjav",
+      "name": "SupJav",
+      "version": "0.0.13",
+      "description": "JAV 视频，支持热门、搜索与多线路播放",
+      "category": "jav",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/supjav.js",
+      "sha256": "b9db87618d15ae361fd4441a0e281e9dc77d0247f702329579efd46649f3ff67",
+      "apiVersion": 2,
+      "minAppVersion": "0.9.2"
+    },
+    {
+      "key": "pornhub",
+      "name": "Pornhub",
+      "version": "0.0.14",
+      "description": "综合成人视频，支持推荐、搜索和多清晰度播放",
+      "category": "adult",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/pornhub.js",
+      "sha256": "ce1838a2defd031a95c5a9092ada2f5b9b8bced9bff2e7c60905052a93efc5dc",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "xvideos",
+      "name": "XVideos",
+      "version": "0.0.13",
+      "description": "综合成人视频，支持排行、搜索和高清播放",
+      "category": "adult",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/xvideos.js",
+      "sha256": "d4021ee5d4b7eed0fa5c588e724a18f7e27ff62354a227c2e4a8c97843a007e1",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "xhamster",
+      "name": "xHamster",
+      "version": "0.0.4",
+      "description": "综合成人视频，支持推荐、搜索和多清晰度播放",
+      "category": "adult",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/xhamster.js",
+      "sha256": "e343de7d5073025b01cee57cb2a0bfabdfb0790e2b95b20b09d2ea763ac0b225",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "porn91",
+      "name": "91视频",
+      "version": "0.0.16",
+      "description": "成人视频社区，支持推荐、搜索和原画播放",
+      "i18n": {
+        "zh-Hant": {
+          "91视频": "91視頻"
+        },
+        "ja": {
+          "91视频": "91porn"
+        },
+        "ko": {
+          "91视频": "91porn"
+        },
+        "en": {
+          "91视频": "91porn"
+        },
+        "es": {
+          "91视频": "91porn"
+        },
+        "ru": {
+          "91视频": "91porn"
+        },
+        "ar": {
+          "91视频": "91porn"
+        }
+      },
+      "category": "adult",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/porn91.js",
+      "sha256": "8d6af5e1c5a9817779e907eaafde51a6f477b8c4446a1ff606304ea1a5c7042b",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "spankbang",
+      "name": "SpankBang",
+      "version": "0.0.14",
+      "description": "综合成人视频，支持推荐、搜索与多清晰度MP4；可能需浏览器确认",
+      "category": "adult",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/spankbang.js",
+      "sha256": "bf4a7f5b0f9dd718ece1abe6da733c31113119e9e09076d0a10cd50c505de35e",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "eporner",
+      "name": "Eporner",
+      "version": "0.0.12",
+      "description": "成人视频目录、搜索与多清晰度 MP4",
+      "category": "adult",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/eporner.js",
+      "sha256": "1d1050e28bcc0ccc1f21f93955505058a496b26515c16aac3d7a42be5b7d6239",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "thumbzilla",
+      "name": "Thumbzilla",
+      "version": "0.0.12",
+      "description": "成人视频，支持热门、搜索和多清晰度 MP4 播放",
+      "category": "adult",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/thumbzilla.js",
+      "sha256": "6d9a5bd1b5ff5cf98d46fdf3aa0e303a474e7af999679eae88f39e4564060109",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "ixxx",
+      "name": "iXXX",
+      "version": "0.0.21",
+      "description": "综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放",
+      "category": "adult",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/ixxx.js",
+      "sha256": "a7b8b1787642208f7bd6e2ed291054af4cc14d13adc404a3e5cdc271ffd81ca4",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "tubesafari",
+      "name": "TubeSafari",
+      "version": "0.0.11",
+      "description": "综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放",
+      "category": "adult",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/tubesafari.js",
+      "sha256": "790c5b7c6e7f652babbf9a6eabb189d3cccde2375b7cd58cb4b11845d78963b1",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "rouvideo",
+      "name": "肉视频",
+      "version": "0.0.3",
+      "description": "成人视频库，支持分类、搜索与原生 HLS 播放",
+      "i18n": {
+        "zh-Hant": {
+          "肉视频": "肉視頻"
+        },
+        "ja": {
+          "肉视频": "RouVideo"
+        },
+        "ko": {
+          "肉视频": "RouVideo"
+        },
+        "en": {
+          "肉视频": "RouVideo"
+        },
+        "es": {
+          "肉视频": "RouVideo"
+        },
+        "ru": {
+          "肉视频": "RouVideo"
+        },
+        "ar": {
+          "肉视频": "RouVideo"
+        }
+      },
+      "category": "adult",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/rouvideo.js",
+      "sha256": "19bb33543d113a6db8465c27c7d13cb0b54733337e441afe7322ffd155182589",
+      "apiVersion": 2,
+      "minAppVersion": "0.9.2"
+    },
+    {
+      "key": "tikporn",
+      "name": "Tik.porn",
+      "version": "0.0.11",
+      "description": "竖屏短视频推荐，支持连续播放和搜索",
+      "category": "shortvideo",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/tikporn.js",
+      "sha256": "de24688debda3d44e11451fd68e9947da4d625f9748cdc928092403ff65da16d",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "fyptt",
+      "name": "Fyptt",
+      "version": "0.0.8",
+      "description": "竖屏短视频，支持连续播放和搜索",
+      "category": "shortvideo",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/fyptt.js",
+      "sha256": "ccb8d4644d4b2790a42dd6f4e101bcefcaefb8a2fa5283deac3b4cfff13e80ed",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "soop_shortvideo",
+      "name": "SOOP 短视频",
+      "version": "0.0.8",
+      "description": "韩国性感舞蹈与比基尼短视频，按原站标签筛选",
+      "i18n": {
+        "zh-Hant": {
+          "SOOP 短视频": "SOOP 短影片"
+        },
+        "ja": {
+          "SOOP 短视频": "SOOP ショート動画"
+        },
+        "ko": {
+          "SOOP 短视频": "SOOP 숏폼"
+        },
+        "en": {
+          "SOOP 短视频": "SOOP Short Videos"
+        },
+        "es": {
+          "SOOP 短视频": "SOOP Vídeos cortos"
+        },
+        "ru": {
+          "SOOP 短视频": "SOOP Короткие видео"
+        },
+        "ar": {
+          "SOOP 短视频": "SOOP مقاطع قصيرة"
+        }
+      },
+      "category": "shortvideo",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/soop_shortvideo.js",
+      "sha256": "8e3e524c2ee214e76bacc601aa781bae5273eaec9b7cd3ff36f4c1b323b35dc0",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "shorties",
+      "name": "Pornhub Shorties",
+      "version": "0.0.10",
+      "description": "竖屏短视频推荐，上下滑动连续播放",
+      "category": "shortvideo",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/shorties.js",
+      "sha256": "e76fcf6dcd9ae6451a274e603ec39ada1c080bcae7efa4cd7f7e53f906b253a3",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "swag_shortvideo",
+      "name": "SWAG 短视频",
+      "version": "0.0.7",
+      "description": "台湾与日本成人短视频，支持原生播放",
+      "i18n": {
+        "zh-Hant": {
+          "SWAG 短视频": "SWAG 短影片"
+        },
+        "ja": {
+          "SWAG 短视频": "SWAG ショート動画"
+        },
+        "ko": {
+          "SWAG 短视频": "SWAG 숏폼"
+        },
+        "en": {
+          "SWAG 短视频": "SWAG Short Videos"
+        },
+        "es": {
+          "SWAG 短视频": "SWAG Vídeos cortos"
+        },
+        "ru": {
+          "SWAG 短视频": "SWAG Короткие видео"
+        },
+        "ar": {
+          "SWAG 短视频": "SWAG مقاطع قصيرة"
+        }
+      },
+      "category": "shortvideo",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/swag_shortvideo.js",
+      "sha256": "229ca8741cf13e927e3938717eef95c45e5249145f3a5d99a6f3d728f267d487",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "popkontv_shortvideo",
+      "name": "PopkonTV 短视频",
+      "version": "0.0.6",
+      "description": "韩国主播短视频，支持推荐、分页与 MP4 播放",
+      "i18n": {
+        "zh-Hant": {
+          "PopkonTV 短视频": "PopkonTV 短影片"
+        },
+        "ja": {
+          "PopkonTV 短视频": "PopkonTV ショート動画"
+        },
+        "ko": {
+          "PopkonTV 短视频": "PopkonTV 숏폼"
+        },
+        "en": {
+          "PopkonTV 短视频": "PopkonTV Short Videos"
+        },
+        "es": {
+          "PopkonTV 短视频": "PopkonTV Vídeos cortos"
+        },
+        "ru": {
+          "PopkonTV 短视频": "PopkonTV Короткие видео"
+        },
+        "ar": {
+          "PopkonTV 短视频": "PopkonTV مقاطع قصيرة"
+        }
+      },
+      "category": "shortvideo",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/popkontv_shortvideo.js",
+      "sha256": "0f17ff8e29487ee5e75ef3f5d92df0160594cc7a834bb1116c98be33a00829c0",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "redgifs",
+      "name": "RedGifs",
+      "version": "0.0.6",
+      "description": "短视频热门、搜索与 MP4 播放",
+      "category": "shortvideo",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/redgifs.js",
+      "sha256": "c200cd466e661a30055411bf22126ae5e29ae11adfedea6c0e841b7ba421661c",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "fansly",
+      "name": "Fansly",
+      "version": "0.0.14",
+      "description": "匿名可看公开短视频；敏感内容需登录",
+      "category": "shortvideo",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/fansly.js",
+      "sha256": "ebd0a0f0b0f958ab89f8f9c49039650f157c37b896d439ec671f93e35ecb1b2f",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "huangdou",
+      "name": "黄豆短剧",
+      "version": "0.0.13",
+      "description": "AI短剧与漫剧，支持分类、排行、搜索和分集播放",
+      "i18n": {
+        "zh-Hant": {
+          "黄豆短剧": "黃豆短劇"
+        },
+        "ja": {
+          "黄豆短剧": "黄豆ショートドラマ"
+        },
+        "ko": {
+          "黄豆短剧": "황더우 숏드라마"
+        },
+        "en": {
+          "黄豆短剧": "Huangdou Shorts"
+        },
+        "es": {
+          "黄豆短剧": "Series cortas Huangdou"
+        },
+        "ru": {
+          "黄豆短剧": "Короткие сериалы Huangdou"
+        },
+        "ar": {
+          "黄豆短剧": "مسلسلات Huangdou القصيرة"
+        }
+      },
+      "category": "aiDrama",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/huangdou.js",
+      "sha256": "5d3a7477b9ca1e3143f934c1597ae7a044db09b1ca70fd482e1d09de2b620b9a",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "drama91",
+      "name": "91短剧",
+      "version": "0.0.13",
+      "description": "AI短剧、漫剧与视频，支持推荐、分类、搜索和分集播放",
+      "i18n": {
+        "zh-Hant": {
+          "91短剧": "91短劇"
+        },
+        "ja": {
+          "91短剧": "91ショートドラマ"
+        },
+        "ko": {
+          "91短剧": "91 숏드라마"
+        },
+        "en": {
+          "91短剧": "91 Shorts"
+        },
+        "es": {
+          "91短剧": "Series cortas 91"
+        },
+        "ru": {
+          "91短剧": "Короткие сериалы 91"
+        },
+        "ar": {
+          "91短剧": "مسلسلات 91 القصيرة"
+        }
+      },
+      "category": "aiDrama",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/drama91.js",
+      "sha256": "42b295092e89a7ddc23c312932fe2cf23865208e60ae5b316735ea9e6dcb8ca9",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "huangguo",
+      "name": "黄果短剧",
+      "version": "0.0.16",
+      "description": "AI短剧与漫剧，支持分类、排行、搜索和分集播放",
+      "i18n": {
+        "zh-Hant": {
+          "黄果短剧": "黃果短劇"
+        },
+        "ja": {
+          "黄果短剧": "黄果ショートドラマ"
+        },
+        "ko": {
+          "黄果短剧": "황궈 숏드라마"
+        },
+        "en": {
+          "黄果短剧": "Huangguo Shorts"
+        },
+        "es": {
+          "黄果短剧": "Series cortas Huangguo"
+        },
+        "ru": {
+          "黄果短剧": "Короткие сериалы Huangguo"
+        },
+        "ar": {
+          "黄果短剧": "مسلسلات Huangguo القصيرة"
+        }
+      },
+      "category": "aiDrama",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/huangguo.js",
+      "sha256": "098fe3a85fe8bbe207f48431bc39ecf4d545b2e210d52eee74a4ccfd1eb13e30",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "rouvideo-drama",
+      "name": "肉视频短剧",
+      "version": "0.0.3",
+      "description": "AI短剧，支持推荐、搜索和分集播放",
+      "i18n": {
+        "zh-Hant": {
+          "肉视频短剧": "肉視頻短劇"
+        },
+        "ja": {
+          "肉视频短剧": "RouVideo ショートドラマ"
+        },
+        "ko": {
+          "肉视频短剧": "RouVideo 숏드라마"
+        },
+        "en": {
+          "肉视频短剧": "RouVideo Shorts"
+        },
+        "es": {
+          "肉视频短剧": "Series cortas RouVideo"
+        },
+        "ru": {
+          "肉视频短剧": "Мини-сериалы RouVideo"
+        },
+        "ar": {
+          "肉视频短剧": "مسلسلات RouVideo القصيرة"
+        }
+      },
+      "category": "aiDrama",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/rouvideo-drama.js",
+      "sha256": "2ddc033c9809703d629b13b333a223b11d4946253af5bc6856df83fbc53ef71e",
+      "apiVersion": 2,
+      "minAppVersion": "0.9.2"
+    },
+    {
+      "key": "koreanbj_recording",
+      "name": "KoreanBJ.club 录播",
+      "version": "0.0.9",
+      "description": "韩国主播录播，支持热门、分页、搜索与原生播放",
+      "i18n": {
+        "zh-Hant": {
+          "KoreanBJ.club 录播": "KoreanBJ.club 錄播"
+        },
+        "ja": {
+          "KoreanBJ.club 录播": "KoreanBJ.club 録画"
+        },
+        "ko": {
+          "KoreanBJ.club 录播": "KoreanBJ.club 다시보기"
+        },
+        "en": {
+          "KoreanBJ.club 录播": "KoreanBJ.club Recordings"
+        },
+        "es": {
+          "KoreanBJ.club 录播": "Grabaciones de KoreanBJ.club"
+        },
+        "ru": {
+          "KoreanBJ.club 录播": "Записи KoreanBJ.club"
+        },
+        "ar": {
+          "KoreanBJ.club 录播": "تسجيلات KoreanBJ.club"
+        }
+      },
+      "category": "recording",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/koreanbj_recording.js",
+      "sha256": "1265842f2a856e32644423fc02caa5853db8809740c9eed753869428a36fd932",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "soop_recording",
+      "name": "SOOP 录播",
+      "version": "0.0.8",
+      "description": "韩国性感舞蹈与比基尼录播，按原站标签筛选",
+      "i18n": {
+        "zh-Hant": {
+          "SOOP 录播": "SOOP 錄播"
+        },
+        "ja": {
+          "SOOP 录播": "SOOP 録画"
+        },
+        "ko": {
+          "SOOP 录播": "SOOP 다시보기"
+        },
+        "en": {
+          "SOOP 录播": "SOOP Recordings"
+        },
+        "es": {
+          "SOOP 录播": "SOOP Grabaciones"
+        },
+        "ru": {
+          "SOOP 录播": "SOOP Записи"
+        },
+        "ar": {
+          "SOOP 录播": "SOOP تسجيلات"
+        }
+      },
+      "category": "recording",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/soop_recording.js",
+      "sha256": "0daf2be1d03a22deb0bd2fac2984bbeeafdd0409902b3abb8a5f636891f3b56f",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "popkontv_recording",
+      "name": "PopkonTV 录播",
+      "version": "0.0.6",
+      "description": "韩国主播录播，支持推荐、分页与 MP4 播放",
+      "i18n": {
+        "zh-Hant": {
+          "PopkonTV 录播": "PopkonTV 錄播"
+        },
+        "ja": {
+          "PopkonTV 录播": "PopkonTV 録画"
+        },
+        "ko": {
+          "PopkonTV 录播": "PopkonTV 다시보기"
+        },
+        "en": {
+          "PopkonTV 录播": "PopkonTV Recordings"
+        },
+        "es": {
+          "PopkonTV 录播": "PopkonTV Grabaciones"
+        },
+        "ru": {
+          "PopkonTV 录播": "PopkonTV Записи"
+        },
+        "ar": {
+          "PopkonTV 录播": "PopkonTV تسجيلات"
+        }
+      },
+      "category": "recording",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/popkontv_recording.js",
+      "sha256": "0293b9748f399e91ccbdfd83b3fe091169f6283c5e5d76e393d85de8e1a1bfaa",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "camwhoresbay_recording",
+      "name": "CamwhoresBay 亚洲录播",
+      "version": "0.0.6",
+      "description": "韩国、日本与中国主播录播，支持搜索和 MP4 播放",
+      "i18n": {
+        "ja": {
+          "CamwhoresBay 亚洲录播": "CamwhoresBay アジア録画"
+        },
+        "ko": {
+          "CamwhoresBay 亚洲录播": "CamwhoresBay 아시아 녹화"
+        },
+        "en": {
+          "CamwhoresBay 亚洲录播": "CamwhoresBay Asian Recordings"
+        },
+        "es": {
+          "CamwhoresBay 亚洲录播": "Grabaciones asiáticas de CamwhoresBay"
+        },
+        "ru": {
+          "CamwhoresBay 亚洲录播": "Азиатские записи CamwhoresBay"
+        },
+        "ar": {
+          "CamwhoresBay 亚洲录播": "تسجيلات CamwhoresBay الآسيوية"
+        }
+      },
+      "category": "recording",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/camwhoresbay_recording.js",
+      "sha256": "f2903725954a56ae14a5257aefbb9b071d00c3eeee33ce642fa309013f22d9ba",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "stripchat_asia",
+      "name": "Stripchat 亚洲直播",
+      "version": "0.0.8",
+      "description": "中国与亚洲公开直播间",
+      "i18n": {
+        "zh-Hant": {
+          "Stripchat 亚洲直播": "Stripchat 亞洲直播"
+        },
+        "ja": {
+          "Stripchat 亚洲直播": "Stripchat アジアライブ"
+        },
+        "ko": {
+          "Stripchat 亚洲直播": "Stripchat 아시아 라이브"
+        },
+        "en": {
+          "Stripchat 亚洲直播": "Stripchat Asian Live"
+        },
+        "es": {
+          "Stripchat 亚洲直播": "Stripchat Directos asiáticos"
+        },
+        "ru": {
+          "Stripchat 亚洲直播": "Stripchat Азиатские эфиры"
+        },
+        "ar": {
+          "Stripchat 亚洲直播": "Stripchat بث آسيوي"
+        }
+      },
+      "category": "live",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/stripchat_asia.js",
+      "sha256": "d68f6cdd6b2429ec34bfd3eb1558fa76110ca7ba839be2338887034950a486ae",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "cam4",
+      "name": "CAM4",
+      "version": "0.0.10",
+      "description": "公开直播间",
+      "category": "live",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/cam4.js",
+      "sha256": "7f18a9794594cc58984ee3353523cd26c1d33ef17bdf0dea14d6b64799eb31b4",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "soop",
+      "name": "SOOP",
+      "version": "0.0.7",
+      "description": "韩国性感舞蹈与比基尼直播，按原站标签筛选",
+      "category": "live",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/soop.js",
+      "sha256": "c028f32c7ec969b1934a82de9047c24ac00c8e352a654d71f93a866b4a5d7395",
+      "apiVersion": 2,
+      "minAppVersion": "0.9.2"
+    },
+    {
+      "key": "xlovecam",
+      "name": "XloveCam",
+      "version": "0.0.9",
+      "description": "公开直播间",
+      "category": "live",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/xlovecam.js",
+      "sha256": "19b1129a061068b2dd99c4ab2a52296e848f34d956e7cf044fca1cd6c988bf8c",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "sinparty",
+      "name": "SinParty",
+      "version": "0.0.7",
+      "description": "自营公开直播间",
+      "category": "live",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/sinparty.js",
+      "sha256": "fd90833c7f16573275a003ccf349fb97edea016c4776b0528443ce2bad230595",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "pixiv",
+      "name": "Pixiv",
+      "version": "0.0.15",
+      "description": "插画与漫画社区，支持个性化推荐、排行、搜索和多页原图阅读",
+      "category": "other",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/pixiv.js",
+      "sha256": "0b35cc32ef24d4837d1e7b2aaffec067ccf3b4319c8ac32292d8c8f1b8d9405d",
+      "apiVersion": 2,
+      "minAppVersion": "0.9.2"
+    },
+    {
+      "key": "reddit",
+      "name": "红迪",
+      "version": "0.0.17",
+      "description": "创作社区推荐、r/社区浏览与已加入社区",
+      "i18n": {
+        "zh-Hant": {
+          "红迪": "Reddit"
+        },
+        "ja": {
+          "红迪": "Reddit"
+        },
+        "ko": {
+          "红迪": "레딧"
+        },
+        "en": {
+          "红迪": "Reddit"
+        },
+        "es": {
+          "红迪": "Reddit"
+        },
+        "ru": {
+          "红迪": "Reddit"
+        },
+        "ar": {
+          "红迪": "ريديت"
+        }
+      },
+      "category": "other",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/reddit.js",
+      "sha256": "9bc5f21a32c5031ea33959b720a5f9860ba05d9c3dc098caa9181a030c6bcad3",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "x",
+      "name": "推特（X）",
+      "version": "0.0.28",
+      "description": "登录后浏览推荐、关注博主与查看已关注列表",
+      "i18n": {
+        "zh-Hant": {
+          "推特（X）": "推特（X）"
+        },
+        "ja": {
+          "推特（X）": "X / Twitter"
+        },
+        "ko": {
+          "推特（X）": "X / 트위터"
+        },
+        "en": {
+          "推特（X）": "X / Twitter"
+        },
+        "es": {
+          "推特（X）": "X / Twitter"
+        },
+        "ru": {
+          "推特（X）": "X / Твиттер"
+        },
+        "ar": {
+          "推特（X）": "إكس / تويتر"
+        }
+      },
+      "category": "other",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/x.js",
+      "sha256": "dd8dcdc49c9dcf841e7cf8a144458f5366a47633c957c5392fba4a1bd9abafd7",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "myfans",
+      "name": "myfans.jp",
+      "version": "0.0.13",
+      "description": "创作者订阅，公开图片、视频及视频预览",
+      "category": "other",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/myfans.js",
+      "sha256": "6f3249dd61a49fc58662800267802ca92adb8db7a64fd811ae55074f2423e2fe",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "fanbox",
+      "name": "pixivFANBOX",
+      "version": "0.0.8",
+      "description": "创作者订阅，公开目录与封面预览",
+      "category": "other",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/fanbox.js",
+      "sha256": "d95e98b9760e132016c37fc356c0bb7c70387fdf25a22894b57b23f0e75826d3",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "telegram",
+      "name": "电报",
+      "version": "0.0.13",
+      "description": "频道订阅，公开预览与已有授权会话访问",
+      "category": "other",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/telegram.js",
+      "sha256": "08c484b6623d3f328864b58450d1dc5efb3acb3b113e522e7e93a8159b4ee75f",
+      "apiVersion": 2,
+      "minAppVersion": "0.9.2"
+    },
+    {
+      "key": "cool18",
+      "name": "禁忌书屋",
+      "version": "0.0.11",
+      "description": "禁忌书屋小说版，支持精华、热帖、搜索与正文阅读",
+      "i18n": {
+        "zh-Hant": {
+          "禁忌书屋": "禁忌書屋"
+        },
+        "ja": {
+          "禁忌书屋": "禁忌書屋"
+        },
+        "ko": {
+          "禁忌书屋": "Cool18"
+        },
+        "en": {
+          "禁忌书屋": "Cool18"
+        },
+        "es": {
+          "禁忌书屋": "Cool18"
+        },
+        "ru": {
+          "禁忌书屋": "Cool18"
+        },
+        "ar": {
+          "禁忌书屋": "Cool18"
+        }
+      },
+      "category": "novel",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/cool18.js",
+      "sha256": "b3822c736ca4e1655d00c38d66e6bcf090b00b82234e0bf762b85febdaeed02b",
+      "apiVersion": 2,
+      "minAppVersion": "0.9.2"
+    },
+    {
+      "key": "book18",
+      "name": "色文网",
+      "version": "0.0.12",
+      "description": "中文长篇与短篇小说，支持推荐、搜索、目录和正文阅读",
+      "i18n": {
+        "zh-Hant": {
+          "色文网": "色文網"
+        },
+        "ja": {
+          "色文网": "色文網"
+        },
+        "ko": {
+          "色文网": "Book18"
+        },
+        "en": {
+          "色文网": "Book18"
+        },
+        "es": {
+          "色文网": "Book18"
+        },
+        "ru": {
+          "色文网": "Book18"
+        },
+        "ar": {
+          "色文网": "Book18"
+        }
+      },
+      "category": "novel",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/book18.js",
+      "sha256": "e28cbd13ed493e746b1c7ad45cd07df7413f9b785deaaef1a2b1b834af3d5002",
+      "apiVersion": 2,
+      "minAppVersion": "0.9.2"
+    },
+    {
+      "key": "canovel",
+      "name": "CA情色小说",
+      "version": "0.0.10",
+      "description": "中文短篇与分篇小说，支持搜索和正文阅读",
+      "i18n": {
+        "zh-Hant": {
+          "CA情色小说": "CA情色小說"
+        },
+        "ja": {
+          "CA情色小说": "CA官能小説"
+        },
+        "ko": {
+          "CA情色小说": "Canovel"
+        },
+        "en": {
+          "CA情色小说": "Canovel"
+        },
+        "es": {
+          "CA情色小说": "Canovel"
+        },
+        "ru": {
+          "CA情色小说": "Canovel"
+        },
+        "ar": {
+          "CA情色小说": "Canovel"
+        }
+      },
+      "category": "novel",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/canovel.js",
+      "sha256": "76c4b71512701859de8ef1bd5882e8f9964836a0626f3f45945e188641f7344f",
+      "apiVersion": 2,
+      "minAppVersion": "0.9.2"
+    },
+    {
+      "key": "story69",
+      "name": "69成人小说网",
+      "version": "0.0.9",
+      "description": "中文短篇小说，支持最新与分类阅读；站点无有效搜索",
+      "i18n": {
+        "zh-Hant": {
+          "69成人小说网": "69成人小說網"
+        },
+        "ja": {
+          "69成人小说网": "69成人小説網"
+        },
+        "ko": {
+          "69成人小说网": "69story"
+        },
+        "en": {
+          "69成人小说网": "69story"
+        },
+        "es": {
+          "69成人小说网": "69story"
+        },
+        "ru": {
+          "69成人小说网": "69story"
+        },
+        "ar": {
+          "69成人小说网": "69story"
+        }
+      },
+      "category": "novel",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/story69.js",
+      "sha256": "70af2be26f80fac952e816a7e488971cdcf881e507dda48a3b0b65b847054b08",
+      "apiVersion": 2,
+      "minAppVersion": "0.9.2"
+    },
+    {
+      "key": "literotica",
+      "name": "Literotica",
+      "version": "0.0.12",
+      "description": "英文小说与系列故事，支持排行、搜索和完整正文分页",
+      "category": "novel",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/literotica.js",
+      "sha256": "dd314ccc649f1053a10b99f438f4b6493c72be373dbbd5292bdc69304c2255a1",
+      "apiVersion": 2,
+      "minAppVersion": "0.9.2"
+    },
+    {
+      "key": "lushstories",
+      "name": "Lush Stories",
+      "version": "0.0.9",
+      "description": "英文小说社区，支持推荐、搜索与正文阅读",
+      "category": "novel",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/lushstories.js",
+      "sha256": "dc138d13e79e57ca213bad2dc4abb0d4a3b3ceab8e582b9a3c38369a5f41ac81",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "storiesonline",
+      "name": "StoriesOnline",
+      "version": "0.0.9",
+      "description": "英文长短篇与连载小说，支持推荐、搜索与章节目录；部分正文需要登录",
+      "category": "novel",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/storiesonline.js",
+      "sha256": "8bc9808d9a017451dc8e3e043ab22432a351444ce1450fff1a890e33e875c0f2",
+      "apiVersion": 2,
+      "minAppVersion": "0.9.2"
+    },
+    {
+      "key": "itchio",
+      "name": "itch.io",
+      "version": "0.0.5",
+      "description": "独立网页游戏，支持语言和标签浏览",
+      "category": "onlineGame",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/itchio.js",
+      "sha256": "713aeda506764dd375363ee3ddcdc23e57f1a053e3fdaba0c677ff8b70fcd9aa",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.2"
+    },
+    {
+      "key": "gamcore",
+      "name": "Gamcore",
+      "version": "0.0.3",
+      "description": "在线 HTML 与 Flash 游戏，支持分类和搜索",
+      "category": "onlineGame",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/gamcore.js",
+      "sha256": "afdc0ba6afc5b73eee78ee60cc66225b7408b12e5bcdfcb9218e7e213728c108",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.0"
+    },
+    {
+      "key": "kungal",
+      "name": "鲲 Galgame",
+      "version": "0.0.11",
+      "description": "游戏排行、搜索及社区分享资源",
+      "i18n": {
+        "zh-Hant": {
+          "鲲 Galgame": "鯤 Galgame"
+        },
+        "ja": {
+          "鲲 Galgame": "KUN Galgame"
+        },
+        "ko": {
+          "鲲 Galgame": "KUN Galgame"
+        },
+        "en": {
+          "鲲 Galgame": "KUN Galgame"
+        },
+        "es": {
+          "鲲 Galgame": "KUN Galgame"
+        },
+        "ru": {
+          "鲲 Galgame": "KUN Galgame"
+        },
+        "ar": {
+          "鲲 Galgame": "KUN Galgame"
+        }
+      },
+      "category": "game",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/kungal.js",
+      "sha256": "d2a6d5ba4f8cf16bf0e76bc1ed7ad12ee015649117d736764a530bcdcb7a5f90",
+      "apiVersion": 2,
+      "minAppVersion": "0.9.2"
+    },
+    {
+      "key": "galgamex",
+      "name": "GalgameX",
+      "version": "0.0.17",
+      "description": "游戏目录、版本资源与直链和网盘渠道",
+      "category": "game",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/galgamex.js",
+      "sha256": "7990c6d15f593d795ed0207d8930d259aad0389b339caad2d583b3b912d743da",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "shuishi",
+      "name": "睡时游戏站",
+      "version": "0.0.2",
+      "description": "游戏资源推荐、更新与搜索；下载需在原站完成验证",
+      "i18n": {
+        "zh-Hant": {
+          "睡时游戏站": "睡時遊戲站"
+        },
+        "ja": {
+          "睡时游戏站": "睡時ゲーム"
+        },
+        "ko": {
+          "睡时游戏站": "Shuishi 게임"
+        },
+        "en": {
+          "睡时游戏站": "Shuishi Games"
+        },
+        "es": {
+          "睡时游戏站": "Juegos Shuishi"
+        },
+        "ru": {
+          "睡时游戏站": "Shuishi Games"
+        },
+        "ar": {
+          "睡时游戏站": "ألعاب Shuishi"
+        }
+      },
+      "category": "game",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/shuishi.js",
+      "sha256": "01cc78e0d50d87747c34fdfc72b2771c3505db01b6a087dad1240af8fe488148",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "cycg",
+      "name": "次元茶馆",
+      "version": "0.0.14",
+      "description": "社区游戏分享，登录后按需回复解锁网盘资源",
+      "i18n": {
+        "zh-Hant": {
+          "次元茶馆": "次元茶館"
+        },
+        "ja": {
+          "次元茶馆": "次元茶館"
+        },
+        "ko": {
+          "次元茶馆": "차원 찻집"
+        },
+        "en": {
+          "次元茶馆": "Dimension Tea House"
+        },
+        "es": {
+          "次元茶馆": "Salón de té dimensional"
+        },
+        "ru": {
+          "次元茶馆": "Чайная измерений"
+        },
+        "ar": {
+          "次元茶馆": "مقهى الأبعاد"
+        }
+      },
+      "category": "game",
+      "rankingOnly": false,
+      "reverseSearchOnly": false,
+      "metadataOnly": false,
+      "url": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/31de05dadb1622a371f7b8d27f9996c156c15026/assets/sources/cycg.js",
+      "sha256": "75dd8eeef26a553391de37bafcaed23c993356fddcec5ad4ae01f92586714db2",
+      "apiVersion": 2,
+      "minAppVersion": "0.13.6"
+    }
+  ]
+}
