@@ -1,0 +1,71 @@
+name: 新站点接入请求
+description: 申请接入一个公开站点、排行榜、反搜或资料服务。已有站点无法使用时请选择「站点或插件故障」。
+labels: [source-request]
+body:
+  - type: input
+    id: site
+    attributes:
+      label: 站点或服务名称
+    validations:
+      required: true
+  - type: input
+    id: homepage
+    attributes:
+      label: 公开首页地址
+      description: 请填写完整的公开网址，移除账号信息、令牌和签名参数。
+      placeholder: https://example.com/
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 内容或服务类型
+      multiple: true
+      options:
+        - 漫画
+        - 小说
+        - 视频
+        - 图片
+        - 音频
+        - 游戏
+        - 排行榜
+        - 反搜
+        - 资料服务
+        - 其他（请在下方说明）
+    validations:
+      required: true
+  - type: textarea
+    id: capabilities
+    attributes:
+      label: 期望支持哪些能力？
+      placeholder: 例如按标签搜索漫画、浏览章节列表、在线阅读和离线下载。
+    validations:
+      required: true
+  - type: dropdown
+    id: access
+    attributes:
+      label: 使用上述功能是否需要登录或付费？
+      options:
+        - 无需登录或付费
+        - 需要登录
+        - 需要付费
+        - 部分功能受限
+        - 不清楚
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 补充说明（选填）
+      description: 可补充访问限制或公开的功能说明。请勿提供登录凭据。
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已搜索现有 Issue，确认没有其他 Issue 申请接入该站点。
+          required: true
+        - label: 我已查阅[支持的站点与服务](https://github.com/twobirdsfly/Hentai-Park/blob/main/docs/SITES.md)，本次只申请接入一个站点或服务。
+          required: true
+        - label: 我已检查正文和附件，已移除账号、密码、Cookie、Token、完整签名链接、备份及其他隐私信息。
+          required: true

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 常见问题
+    url: https://github.com/twobirdsfly/Hentai-Park/blob/main/README.md#faq
+    about: 查看下载、安装、使用限制和备份说明。
+  - name: 支持的站点与服务
+    url: https://github.com/twobirdsfly/Hentai-Park/blob/main/docs/SITES.md
+    about: 查询已收录的站点、排行榜、反搜和资料服务。
+  - name: 运行日志与问题反馈
+    url: https://github.com/twobirdsfly/Hentai-Park/blob/main/docs/DIAGNOSTICS.md
+    about: 查看怎样导出脱敏报告，以及提交前应检查哪些内容。

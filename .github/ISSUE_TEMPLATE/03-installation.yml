@@ -1,0 +1,81 @@
+name: 安装、更新或部署问题
+description: 反馈应用安装失败、风险提示、签名、版本更新、自行构建或 Web 和 Docker 部署问题。插件更新请选「站点或插件故障」。
+labels: [installation]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 目标平台
+      options:
+        - Android
+        - iPhone 或 iPad
+        - macOS
+        - Windows
+        - Web（含 Docker 和浏览器安装）
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 操作系统及版本
+      description: 手机请写设备型号，部署问题请写宿主系统及部署工具版本。
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 目标版本、安装包文件名或镜像标签
+      description: 更新问题请补充原版本，自行构建请写分支或提交号。
+    validations:
+      required: true
+  - type: input
+    id: channel
+    attributes:
+      label: 获取渠道
+      placeholder: 例如 GitHub Releases、应用内更新、容器镜像仓库或自行构建
+    validations:
+      required: true
+  - type: dropdown
+    id: operation
+    attributes:
+      label: 操作类型
+      options:
+        - 首次安装
+        - 覆盖安装或更新
+        - 部署或升级服务
+        - 自行构建
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 具体操作步骤
+      description: 请说明使用的安装或部署方式，以及在哪一步出现问题。
+      placeholder: 例如从系统文件管理器打开安装包，点击安装，等待进度条走完。
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: 实际表现及错误提示原文
+      description: 请移除私人信息。没有提示时，请写「无提示」并描述实际发生了什么。
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 补充材料（选填）
+      description: 可附已检查的脱敏日志或已遮挡私人内容的截图。请勿上传原始日志、备份、账号、Cookie、Token 或完整签名链接。
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已搜索现有 Issue，确认没有其他 Issue 报告同一问题。
+          required: true
+        - label: 本次只报告一个独立问题。
+          required: true
+        - label: 我已说明触发问题的操作和实际表现。
+          required: true
+        - label: 我已检查正文和附件，已移除账号、密码、Cookie、Token、完整签名链接、备份及其他隐私信息。
+          required: true

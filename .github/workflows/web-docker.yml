@@ -1,0 +1,139 @@
+name: Web Docker
+on:
+  workflow_call:
+    inputs:
+      publish:
+        type: boolean
+        required: true
+      prerelease:
+        type: boolean
+        default: false
+      source_tag:
+        type: string
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  group: web-docker-${{ inputs.source_tag || github.ref }}
+  cancel-in-progress: false
+jobs:
+  checks:
+    uses: ./.github/workflows/web-ci.yml
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      revision: ${{ steps.metadata.outputs.revision }}
+      image: ${{ steps.metadata.outputs.image }}
+      tags: ${{ steps.metadata.outputs.tags }}
+      version: ${{ steps.metadata.outputs.version }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ inputs.source_tag || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: clients/web/.nvmrc
+      - id: metadata
+        env:
+          DOCKERHUB_IMAGE: ${{ vars.DOCKERHUB_IMAGE }}
+          PUBLISH_IMAGE: ${{ inputs.publish }}
+          PRERELEASE: ${{ inputs.prerelease }}
+          SOURCE_TAG: ${{ inputs.source_tag }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          revision=$(git rev-parse HEAD)
+          ref=$GITHUB_REF
+          if [[ -n "$SOURCE_TAG" ]]; then
+            [[ "$SOURCE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+            test "$(git rev-parse "refs/tags/$SOURCE_TAG^{commit}")" = "$revision"
+            ref="refs/tags/$SOURCE_TAG"
+          fi
+          if [[ "$ref" == refs/tags/* ]]; then
+            git merge-base --is-ancestor "$revision" "origin/$DEFAULT_BRANCH"
+          fi
+          GITHUB_REF="$ref" GITHUB_SHA="$revision" node clients/web/scripts/docker-metadata.mjs
+          printf 'revision=%s\nimage=%s\n' "$revision" "${DOCKERHUB_IMAGE:-hentai-park/web-check}" >> "$GITHUB_OUTPUT"
+  docker:
+    needs: [checks, prepare]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {arch: amd64, runner: ubuntu-24.04}
+          - {arch: arm64, runner: ubuntu-24.04-arm}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    environment: ${{ inputs.publish && 'release' || 'build' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ needs.prepare.outputs.revision }}
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+        if: inputs.publish
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - id: build
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with:
+          context: .
+          file: clients/web/Dockerfile
+          platforms: linux/${{ matrix.arch }}
+          outputs: ${{ inputs.publish && format('type=image,name={0},push-by-digest=true,name-canonical=true,push=true', needs.prepare.outputs.image) || '' }}
+          labels: |
+            org.opencontainers.image.title=HentaiPark Web
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.version=${{ needs.prepare.outputs.version }}
+            org.opencontainers.image.revision=${{ needs.prepare.outputs.revision }}
+            org.opencontainers.image.licenses=AGPL-3.0-only
+          cache-from: type=gha,scope=web-native-${{ matrix.arch }}
+          cache-to: type=gha,mode=max,scope=web-native-${{ matrix.arch }}
+      - if: inputs.publish
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+          ARCH: ${{ matrix.arch }}
+        run: |
+          [[ "$DIGEST" =~ ^sha256:[a-f0-9]{64}$ ]]
+          mkdir -p test/web-digests
+          printf '%s\n' "$DIGEST" > "test/web-digests/$ARCH"
+      - uses: actions/upload-artifact@v4
+        if: inputs.publish
+        with:
+          name: web-digest-${{ matrix.arch }}
+          path: test/web-digests/${{ matrix.arch }}
+          if-no-files-found: error
+          retention-days: 2
+  publish:
+    needs: [prepare, docker]
+    if: inputs.publish
+    environment: release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      IMAGE: ${{ needs.prepare.outputs.image }}
+      TAGS: ${{ needs.prepare.outputs.tags }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'web-digest-*', merge-multiple: true, path: test/web-digests}
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: 发布两个已构建架构的镜像
+        run: |
+          sources=()
+          for arch in amd64 arm64; do
+            digest=$(cat "test/web-digests/$arch")
+            [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+            sources+=("$IMAGE@$digest")
+          done
+          IFS=, read -ra tags <<< "$TAGS"
+          targets=()
+          for tag in "${tags[@]}"; do targets+=(--tag "$tag"); done
+          docker buildx imagetools create "${targets[@]}" "${sources[@]}"

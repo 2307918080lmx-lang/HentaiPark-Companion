@@ -1,0 +1,105 @@
+name: 客户端故障
+description: 反馈闪退、界面、播放、下载、备份或多个站点的网络异常。仅某个站点出错时请选择「站点或插件故障」。
+labels: [bug]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 出现问题的客户端
+      description: 可多选。在浏览器或已安装的 Web 应用中使用时，选 Web。
+      multiple: true
+      options:
+        - Android 手机
+        - Android 平板
+        - iPhone
+        - iPad
+        - macOS 客户端
+        - Windows 客户端
+        - Web 浏览器版
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 应用或 Web 版本
+      description: 无法启动时可填下载包名。升级后才出现的问题请写升级前后的版本；无法获知时填“不清楚”。
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 系统版本和设备型号
+      description: Web 请写浏览器及版本。桌面端可补充安装方式，布局问题可补充窗口大小、方向和字号。
+      placeholder: 例如 Android 15，Pixel 8
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 问题类型
+      options:
+        - 启动、闪退或卡死
+        - 界面、布局或交互
+        - 网络连接或代理
+        - 搜索、发现或聚合
+        - 阅读、图片或播放
+        - 下载或离线使用
+        - 收藏、历史或订阅
+        - 备份、恢复或数据迁移
+        - 酒馆、游戏或其他扩展功能
+        - 其他客户端异常
+    validations:
+      required: true
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: 出现频率
+      options:
+        - 每次都出现
+        - 偶尔出现
+        - 只出现过一次
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 怎样触发问题？
+      description: 从哪个页面开始，依次做了什么？偶发问题可写最近一次发生时的操作。
+      placeholder: |
+        1. 打开发现页，选择一个站点。
+        2. 打开任意视频，点击播放。
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 实际表现及错误提示
+      description: 请用文字描述看到的现象。若有错误提示，请摘录不含私人信息的原文。
+      placeholder: 例如等待约 3 秒后显示「加载失败」，多个站点都这样。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期结果
+      placeholder: 例如视频开始播放，进度条正常前进。
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 补充材料（选填）
+      description: 可附已检查的脱敏报告或已遮挡私人内容的截图。请勿上传原始日志、备份、账号、Cookie、Token 或完整签名链接。
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已搜索现有 Issue，确认没有其他 Issue 报告同一问题。
+          required: true
+        - label: 本次只报告一个独立问题。
+          required: true
+        - label: 我已说明触发问题的操作和实际表现。
+          required: true
+        - label: 我已检查正文和附件，已移除账号、密码、Cookie、Token、完整签名链接、备份及其他隐私信息。
+          required: true
