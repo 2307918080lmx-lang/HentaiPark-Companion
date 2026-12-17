@@ -503,7 +503,25 @@ private enum LibraryDestination {
             #else
             let wide = fitsColumns
             #endif
-            if wide {
+            if wide && group == 4 {
+                HStack(spacing: 0) {
+                    if geometry.size.width >= (textSize.isAccessibilityCategory ? 1280 : 1000) {
+                        List {
+                            ForEach(labels.indices, id: \.self) { index in
+                                Button { choose(index) } label: { rootLabel(index) }
+                                    .accessibilityAddTraits(group == index ? [.isSelected] : [])
+                            }
+                        }.listStyle(.sidebar).frame(width: 180)
+                        Divider()
+                    }
+                    VStack(alignment: .leading) {
+                        if geometry.size.width < (textSize.isAccessibilityCategory ? 1280 : 1000) { sectionPicker }
+                        CompanionAIView(store: companion, session: model.session, library: InstalledSources.library,
+                                        tr: access.tr, locale: access.locale,
+                                        incognito: access.privacy?.incognito == true)
+                    }.frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+            } else if wide {
                 HStack(spacing: 0) {
                     if geometry.size.width >= (textSize.isAccessibilityCategory ? 1280 : 1000) {
                         List {
