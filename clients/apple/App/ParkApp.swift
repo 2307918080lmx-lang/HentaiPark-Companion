@@ -768,14 +768,19 @@ private enum LibraryDestination {
                             } else { downloadRows(filtered, session: session) }
                         } else {
                             ForEach(filtered, id: \.libraryID) { work in
-                                VStack(alignment: .leading, spacing: 8) {
-                                    if let chapter = work.historyChapter,
-                                       ["comic","novel","video","voice","bundle"].contains(work.media), work.contentDomain != "live" {
-                                        Button(work.title) { open(work, chapter) }
-                                    } else if work.downloaded, !work.invalidDownload, !work.chapters.isEmpty,
-                                              ["comic","video","novel","bundle"].contains(work.media) {
-                                        chapterDisclosure(work, session: nil)
-                                    } else { Button(work.title) { showDetails(work) } }
+                                HStack(alignment: .top, spacing: 10) {
+                                    if let session = model.session {
+                                        HistoryCoverView(session: session, work: work, width: 60)
+                                    }
+                                    VStack(alignment: .leading, spacing: 8) {
+                                        if let chapter = work.historyChapter,
+                                           ["comic","novel","video","voice","bundle"].contains(work.media), work.contentDomain != "live" {
+                                            Button(work.title) { open(work, chapter) }
+                                        } else if work.downloaded, !work.invalidDownload, !work.chapters.isEmpty,
+                                                  ["comic","video","novel","bundle"].contains(work.media) {
+                                            chapterDisclosure(work, session: nil)
+                                        } else { Button(work.title) { showDetails(work) } }
+                                    }
                                 }.accessibilityElement(children: .contain)
                                  .modifier(HistoryRowMenu(enabled: index == 0, work: work, session: model.session,
                                                           offersInteractions: interactionSources.contains(work.source),

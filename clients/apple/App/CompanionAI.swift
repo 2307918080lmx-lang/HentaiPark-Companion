@@ -105,34 +105,84 @@ private enum CompanionAPI {
       "model": model,
       "messages": messages,
       "max_tokens": maxTokens,
-      "stream": false,
+      "stream": true,
     ]
     var request = URLRequest(url: url)
     request.httpMethod = "POST"
     request.timeoutInterval = 150
     request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-    request.setValue("application/json", forHTTPHeaderField: "Accept")
+    request.setValue("text/event-stream, application/json", forHTTPHeaderField: "Accept")
     if !key.isEmpty { request.setValue("Bearer " + key, forHTTPHeaderField: "Authorization") }
     request.httpBody = try JSONSerialization.data(withJSONObject: body)
-    let data: Data
-    let response: URLResponse
     do {
-      (data, response) = try await URLSession.shared.data(for: request)
+      let (bytes, response) = try await URLSession.shared.bytes(for: request)
+      guard let http = response as? HTTPURLResponse else { throw CompanionAIError("AI 服务没有返回有效响应。") }
+      guard (200..<300).contains(http.statusCode) else {
+        var errorData = Data()
+        do {
+          for try await byte in bytes {
+            errorData.append(byte)
+            if errorData.count > 262_144 { break }
+          }
+        } catch { }
+        throw CompanionAIError(serverMessage(errorData, http.statusCode))
+      }
+      let contentType = http.value(forHTTPHeaderField: "Content-Type")?.lowercased() ?? ""
+      if !contentType.contains("text/event-stream") {
+        // Some OpenAI-compatible relays ignore "stream" and return one JSON
+        // object. Accept that response too instead of reporting an empty reply.
+        var data = Data()
+        for try await byte in bytes {
+          data.append(byte)
+          if data.count > 8 * 1_024 * 1_024 { break }
+        }
+        guard let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let choices = root["choices"] as? [[String: Any]],
+              let first = choices.first,
+              let message = first["message"] as? [String: Any]
+        else { throw CompanionAIError("AI 返回的不是兼容 Chat Completions 的响应。") }
+        let content = messageText(message["content"]).trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !content.isEmpty else { throw CompanionAIError("AI 返回了空内容。请检查模型是否支持当前请求，或换一个模型。") }
+        return content
+      }
+      // Long vision requests through a relay are safer as SSE: data arrives
+      // while the model is thinking, so proxy idle timeouts do not cut the
+      // request before the final answer.
+      var content = ""
+      for try await line in bytes.lines {
+        let raw = line.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard raw.hasPrefix("data:") else { continue }
+        let payload = String(raw.dropFirst(5)).trimmingCharacters(in: .whitespaces)
+        if payload == "[DONE]" { break }
+        guard let payloadData = payload.data(using: .utf8),
+              let object = try? JSONSerialization.jsonObject(with: payloadData) as? [String: Any]
+        else { continue }
+        if let failure = object["error"] as? [String: Any] {
+          throw CompanionAIError("AI 返回错误：\((failure["message"] as? String) ?? "未知错误")")
+        }
+        guard let choices = object["choices"] as? [[String: Any]] else { continue }
+        for choice in choices {
+          if let delta = choice["delta"] as? [String: Any] {
+            content += messageText(delta["content"])
+          }
+          if let message = choice["message"] as? [String: Any] {
+            content += messageText(message["content"])
+          }
+        }
+        if content.count > 2_000_000 { break }
+      }
+      let result = content.trimmingCharacters(in: .whitespacesAndNewlines)
+      guard !result.isEmpty else { throw CompanionAIError("AI 返回了空内容。请检查模型是否支持流式响应，或换一个模型。") }
+      return result
+    } catch let error as CompanionAIError {
+      throw error
     } catch let error as URLError where error.code == .cancelled {
       throw CancellationError()
+    } catch is CancellationError {
+      throw CancellationError()
     } catch {
-      throw CompanionAIError("AI 网络请求失败：\(error.localizedDescription)")
+      throw CompanionAIError("AI 流式响应中断：\(error.localizedDescription)。可以在设置里换线路或稍后重试。")
     }
-    guard let http = response as? HTTPURLResponse else { throw CompanionAIError("AI 服务没有返回有效响应。") }
-    guard (200..<300).contains(http.statusCode) else { throw CompanionAIError(serverMessage(data, http.statusCode)) }
-    guard let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-          let choices = root["choices"] as? [[String: Any]],
-          let first = choices.first,
-          let message = first["message"] as? [String: Any]
-    else { throw CompanionAIError("AI 返回的不是兼容 Chat Completions 的响应。") }
-    let content = messageText(message["content"]).trimmingCharacters(in: .whitespacesAndNewlines)
-    guard !content.isEmpty else { throw CompanionAIError("AI 返回了空内容。请检查模型是否支持当前请求，或换一个模型。") }
-    return content
   }
 
   static func models(endpoint: String, key: String) async throws -> [String] {
@@ -234,6 +284,46 @@ private func companionRoundRobin(_ hits: [CompanionHit]) -> [CompanionHit] {
     index += 1
   }
   return result
+}
+
+/// One slow site (or a dead proxy path) must not hold the whole search. The
+/// group returns as soon as either the page or the 15-second timeout wins and
+/// cancels the losing request through the existing cancellation plumbing.
+private func companionSearchPage(session: ProgressSession, library: SourceLibrary,
+                                 site: InstalledSite, query: String) async -> SiteWorkPage? {
+  await withTaskGroup(of: SiteWorkPage?.self) { group in
+    group.addTask {
+      do { return try await session.sitePage(library, site: site, keyword: query, page: 1, cursor: nil) }
+      catch { return nil }
+    }
+    group.addTask {
+      do { try await Task.sleep(nanoseconds: 15_000_000_000) } catch { return nil }
+      return nil
+    }
+    let first = await group.next()
+    group.cancelAll()
+    return first ?? nil
+  }
+}
+
+private func companionCoverData(session: ProgressSession, library: SourceLibrary,
+                                site: InstalledSite, address: String) async -> Data? {
+  await withTaskGroup(of: Data?.self) { group in
+    group.addTask {
+      do {
+        let asset = try await session.siteImage(library, site: site.key, address: address)
+        let image = try await decodedPage(asset, maxSize: 384)
+        return companionJPEG(image)
+      } catch { return nil }
+    }
+    group.addTask {
+      do { try await Task.sleep(nanoseconds: 10_000_000_000) } catch { return nil }
+      return nil
+    }
+    let first = await group.next()
+    group.cancelAll()
+    return first ?? nil
+  }
 }
 
 // MARK: - Store: config, preference memory, search pipeline
@@ -413,19 +503,13 @@ private func companionRoundRobin(_ hits: [CompanionHit]) -> [CompanionHit] {
       try Task.checkCancellation()
       let allowed = Set(sites.map(\.key))
       let chosen = plan.sites.filter { allowed.contains($0) }
-      let targets = chosen.isEmpty ? Array(sites.prefix(8)) : Array(chosen.prefix(8)).compactMap { key in sites.first { $0.key == key } }
+      let targets = chosen.isEmpty ? Array(sites.prefix(6)) : Array(chosen.prefix(6)).compactMap { key in sites.first { $0.key == key } }
       guard !targets.isEmpty else { throw CompanionAIError("AI 没有匹配到可搜索的站点。") }
 
-      var all: [CompanionHit] = []
-      var seen = Set<String>()
-      for q in plan.queries.prefix(4) {
-        try Task.checkCancellation()
-        updateStage("正在检索站点：\(q)", token: token)
-        let hits = await searchHits(query: q, sites: targets, session: session, library: library)
-        try Task.checkCancellation()
-        for hit in hits where seen.insert(hit.id).inserted { all.append(hit) }
-        if all.count >= 60 { break }
-      }
+      updateStage("正在并行检索 \(targets.count) 个站点…", token: token)
+      let queries = Array(plan.queries.prefix(2))
+      let all = await searchHits(queries: queries, sites: targets, session: session, library: library)
+      try Task.checkCancellation()
       let fresh = companionRoundRobin(all.filter { !shownIDs.contains($0.id) && !avoidedIDs.contains($0.id) })
       guard !fresh.isEmpty else {
         comment = all.isEmpty
@@ -433,15 +517,13 @@ private func companionRoundRobin(_ hits: [CompanionHit]) -> [CompanionHit] {
           : "这一轮找到的候选都已经看过了。可以换个描述，或者再点“换一批”重新规划。"
         return
       }
-      let batch = Array(fresh.prefix(6))
-      updateStage("正在读取候选详情与封面…", token: token)
-      let detailed = await enrich(batch, session: session, library: library)
-      try Task.checkCancellation()
-      let images = await covers(detailed, session: session, library: library)
+      let batch = Array(fresh.prefix(14))
+      updateStage("AI 正在看 \(batch.count) 个候选的封面…", token: token)
+      let images = await covers(batch, session: session, library: library)
       try Task.checkCancellation()
       updateStage("AI 正在看封面和内容信息…", token: token)
       let ranked = try await rank(question: question, memory: memoryText, image: image,
-                                  batch: detailed, covers: images)
+                                  batch: batch, covers: images)
       try Task.checkCancellation()
       guard runToken == token else { return }
       results = ranked.picks
@@ -508,39 +590,25 @@ private func companionRoundRobin(_ hits: [CompanionHit]) -> [CompanionHit] {
     return (queries, keys)
   }
 
-  private func searchHits(query: String, sites: [InstalledSite], session: ProgressSession, library: SourceLibrary) async -> [CompanionHit] {
+  private func searchHits(queries: [String], sites: [InstalledSite], session: ProgressSession, library: SourceLibrary) async -> [CompanionHit] {
     await withTaskGroup(of: [CompanionHit].self) { group in
-      for site in sites.prefix(8) {
-        group.addTask {
-          do {
-            let page = try await session.sitePage(library, site: site, keyword: query, page: 1, cursor: nil)
-            return page.items.prefix(6).map { CompanionHit(site: site, work: $0) }
-          } catch {
-            return []
+      let searchQueries = Array(queries.prefix(2))
+      for site in sites.prefix(6) {
+        for query in searchQueries {
+          group.addTask {
+            guard let page = await companionSearchPage(session: session, library: library, site: site, query: query)
+            else { return [] }
+            return page.items.prefix(4).map { CompanionHit(site: site, work: $0) }
           }
         }
       }
-      var result: [CompanionHit] = []
-      for await hits in group { result.append(contentsOf: hits) }
+      var result = [CompanionHit]()
+      var seen = Set<String>()
+      for await rows in group {
+        for hit in rows where seen.insert(hit.id).inserted { result.append(hit) }
+        if result.count >= 36 { group.cancelAll(); break }
+      }
       return result
-    }
-  }
-
-  private func enrich(_ hits: [CompanionHit], session: ProgressSession, library: SourceLibrary) async -> [CompanionHit] {
-    await withTaskGroup(of: (Int, CompanionHit).self) { group in
-      for (index, hit) in hits.enumerated() {
-        group.addTask {
-          do {
-            let detail = try await session.siteDetail(library, site: hit.site.key, id: hit.work.id, preview: hit.work)
-            return (index, CompanionHit(site: hit.site, work: detail))
-          } catch {
-            return (index, hit)
-          }
-        }
-      }
-      var out = hits
-      for await (index, hit) in group where out.indices.contains(index) { out[index] = hit }
-      return out
     }
   }
 
@@ -550,11 +618,8 @@ private func companionRoundRobin(_ hits: [CompanionHit]) -> [CompanionHit] {
       for (index, hit) in hits.enumerated() {
         guard let address = hit.work.cover, !address.isEmpty else { continue }
         group.addTask {
-          do {
-            let asset = try await session.siteImage(library, site: hit.site.key, address: address)
-            let image = try await decodedPage(asset, maxSize: 384)
-            return (index, companionJPEG(image))
-          } catch { return (index, nil) }
+          let data = await companionCoverData(session: session, library: library, site: hit.site, address: address)
+          return (index, data)
         }
       }
       for await (index, data) in group where out.indices.contains(index) { out[index] = data }
@@ -582,10 +647,10 @@ private func companionRoundRobin(_ hits: [CompanionHit]) -> [CompanionHit] {
     let rowsText = String(decoding: rowsData, as: UTF8.self)
     let system = """
     你是 HentaiPark 的“伴随找片”筛选助手。你看不到候选以外的内容；只能从候选池里选。
-    用户想要什么、偏好记忆和候选元数据（标题、标签、简介、封面图）都在下面。请判断候选是否真的贴合，最多挑 4 个；宁缺毋滥。
+    用户想要什么、偏好记忆和候选元数据（标题、标签、简介、封面图）都在下面。请按相关度从高到低挑出 10–12 个最贴合的内容；候选不足 10 个时才少选。只要方向和用户需求大致相符就保留，不要因为封面不完美或只差一点就淘汰；明显无关或违规的内容才跳过。
     必须避开可能涉及未成年人的内容，也不要用露骨描写。理由要简短、具体，用简体中文。
     只输出 JSON 对象，格式：{"picks":[{"site":"站点 key","id":"作品 id","score":0,"reason":"不超过50字的理由"}],"comment":"一句话说明这次筛选"}
-    如果都不合适，picks 返回空数组，comment 里直接说明。
+    只有候选确实都不合适时才返回空数组，comment 里直接说明。
     """
     var text = "用户需求：" + (question.isEmpty ? "（见参考图）" : question)
     text += "\n用户偏好记忆：\n" + (memory.isEmpty ? "无" : String(memory.prefix(6000)))
@@ -604,7 +669,7 @@ private func companionRoundRobin(_ hits: [CompanionHit]) -> [CompanionHit] {
       ["role": "system", "content": system],
       ["role": "user", "content": content],
     ]
-    let reply = try await CompanionAPI.chat(endpoint: endpoint, key: apiKey, model: modelName, messages: messages, maxTokens: 4096)
+    let reply = try await CompanionAPI.chat(endpoint: endpoint, key: apiKey, model: modelName, messages: messages, maxTokens: 6144)
     guard let object = CompanionAPI.jsonObject(reply) else {
       throw CompanionAIError("AI 返回的筛选结果无法解析，请重试。")
     }
@@ -612,13 +677,13 @@ private func companionRoundRobin(_ hits: [CompanionHit]) -> [CompanionHit] {
     var picks: [CompanionPick] = []
     var picked = Set<String>()
     for (index, value) in (object["picks"] as? [Any] ?? []).enumerated() {
-      guard index < 8, let item = value as? [String: Any],
+      guard index < 20, let item = value as? [String: Any],
             let site = item["site"] as? String, let id = item["id"] as? String,
             let hit = byID[site + "|" + id], picked.insert(hit.id).inserted else { continue }
       let reason = (item["reason"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
       let score = (item["score"] as? NSNumber)?.intValue ?? Int((item["score"] as? String) ?? "") ?? 0
       picks.append(CompanionPick(hit: hit, reason: String(reason.prefix(160)), score: min(100, max(0, score))))
-      if picks.count == 4 { break }
+      if picks.count == 12 { break }
     }
     let comment = (object["comment"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
     return (picks, String(comment.prefix(240)))
@@ -644,7 +709,7 @@ private func companionRoundRobin(_ hits: [CompanionHit]) -> [CompanionHit] {
     Group {
       if let selected, let session, let library {
         SiteDetails(session: session, library: library, site: selected.site, workId: selected.work.id,
-                    preview: selected.work, locale: locale, incognito: incognito, tr: tr) {
+                    preview: nil, locale: locale, incognito: incognito, tr: tr) {
           self.selected = nil
         }
       } else {

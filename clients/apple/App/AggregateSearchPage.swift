@@ -180,12 +180,15 @@ import SwiftUI
                   HStack {
                     Button(word) { query = word; submit() }
                     Spacer()
-                    Button(role: .destructive) { editHistory(.remove(term: word)) } label: {
+                    Button(role: .destructive) {
+                      history.removeAll { $0 == word }
+                      editHistory(.remove(term: word))
+                    } label: {
                       Image(systemName: "trash").accessibilityLabel(tr("删除") + " " + word)
                     }
                   }.buttonStyle(.borderless)
                 }
-                Button(tr("清空"),role: .destructive) { editHistory(.clear) }
+                Button(tr("清空"),role: .destructive) { history = []; editHistory(.clear) }
               }
             }
             ForEach(rows.filter { group == nil || $0.id == group }) { row in
@@ -224,6 +227,10 @@ import SwiftUI
       let key=referenceKey;choices=[];choicesFor=[]
       guard let word=key.first,let lib=InstalledSources.library else{return}
       do{
+        // Typing should not synchronously walk every installed manifest on
+        // each keystroke. Wait for a short pause, then recognize the link/id.
+        try await Task.sleep(nanoseconds: 300_000_000)
+        guard key==referenceKey else{return}
         let matches=try await session.recognizedSearchWorks(lib,keyword:word,category:domain,linksOnly:false)
         try Task.checkCancellation();guard key==referenceKey else{return}
         choices=matches.map{WorkChoice(site:$0.0,work:$0.1)};choicesFor=key
