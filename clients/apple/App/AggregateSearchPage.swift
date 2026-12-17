@@ -76,13 +76,6 @@ import SwiftUI
         SourceResults(session:session,library:library,site:target.site,locale:locale,incognito:incognito,tr:tr,
                       startingTag:DetailSearchTag(name:target.word),close:{suggestedRoute=nil})
           .id([target.site.key,target.word])
-      }else if let selected, let library = InstalledSources.library {
-        if metadataOnly {
-          ReferenceDetailPage(session: session, library: library, site: selected.site, id: selected.item.id, locale:locale,incognito:incognito,domain:domain,tr: tr) { self.selected = nil }
-        } else { SiteDetails(session: session, library: library, site: selected.site, workId: selected.item.id,
-                    preview: selected.item, locale: locale, incognito: incognito, tr: tr) {
-          self.selected = nil
-        } }
       } else {
         VStack(alignment: .leading) {
           HStack {
@@ -353,6 +346,17 @@ import SwiftUI
     .sheet(isPresented:$translatePrompt){
       SearchTranslationPanel(session:session,library:InstalledSources.library,original:query.trimmingCharacters(in:.whitespacesAndNewlines),tr:tr,
                              close:{translatePrompt=false},accepted:{words in translatePrompt=false;submit(translations:words)})
+    }
+    .parkDetailCover(isPresented: Binding(get: { selected != nil }, set: { if !$0 { selected = nil } })) {
+      if let selected, let library = InstalledSources.library {
+        if metadataOnly {
+          ReferenceDetailPage(session: session, library: library, site: selected.site, id: selected.item.id,
+                              locale: locale, incognito: incognito, domain: domain, tr: tr) { self.selected = nil }
+        } else {
+          SiteDetails(session: session, library: library, site: selected.site, workId: selected.item.id,
+                      preview: selected.item, locale: locale, incognito: incognito, tr: tr) { self.selected = nil }
+        }
+      }
     }
   }
 

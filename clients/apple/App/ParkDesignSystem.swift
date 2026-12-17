@@ -228,6 +228,19 @@ extension View {
         modifier(ParkToastHost())
     }
 
+    /// Present a detail page over a list instead of replacing the list. The
+    /// list stays mounted, so SwiftUI keeps its scroll offset and loaded rows
+    /// when the detail page is dismissed.
+    @ViewBuilder
+    func parkDetailCover<Content: View>(isPresented: Binding<Bool>,
+                                        @ViewBuilder content: @escaping () -> Content) -> some View {
+        #if os(iOS)
+        fullScreenCover(isPresented: isPresented, onDismiss: nil, content: content)
+        #else
+        sheet(isPresented: isPresented, onDismiss: nil, content: content)
+        #endif
+    }
+
     /// Uses the system Liquid Glass material on iOS/macOS 26+, with the
     /// pre-existing thin-material treatment as the fallback for older systems.
     @ViewBuilder
