@@ -420,7 +420,7 @@ private func companionRoundRobin(_ hits: [CompanionHit]) -> [CompanionHit] {
       var seen = Set<String>()
       for q in plan.queries.prefix(4) {
         try Task.checkCancellation()
-        updateStage("正在检索站点：\(q)")
+        updateStage("正在检索站点：\(q)", token: token)
         let hits = await searchHits(query: q, sites: targets, session: session, library: library)
         try Task.checkCancellation()
         for hit in hits where seen.insert(hit.id).inserted { all.append(hit) }
@@ -434,12 +434,12 @@ private func companionRoundRobin(_ hits: [CompanionHit]) -> [CompanionHit] {
         return
       }
       let batch = Array(fresh.prefix(6))
-      updateStage("正在读取候选详情与封面…")
+      updateStage("正在读取候选详情与封面…", token: token)
       let detailed = await enrich(batch, session: session, library: library)
       try Task.checkCancellation()
       let images = await covers(detailed, session: session, library: library)
       try Task.checkCancellation()
-      updateStage("AI 正在看封面和内容信息…")
+      updateStage("AI 正在看封面和内容信息…", token: token)
       let ranked = try await rank(question: question, memory: memoryText, image: image,
                                   batch: detailed, covers: images)
       try Task.checkCancellation()
@@ -952,7 +952,7 @@ private func companionRoundRobin(_ hits: [CompanionHit]) -> [CompanionHit] {
               Task {
                 defer { working = false }
                 do { review = try await session.previewSite(library, site: site) }
-                catch { if !Task.isCancelled { error = "站点预览失败，请检查来源或稍后重试。" } }
+                catch { if !Task.isCancelled { self.error = "站点预览失败，请检查来源或稍后重试。" } }
               }
             } label: {
               VStack(alignment: .leading) {
@@ -984,7 +984,7 @@ private func companionRoundRobin(_ hits: [CompanionHit]) -> [CompanionHit] {
 
   private func reload() async {
     do { managed = try await session.managedSites(library) }
-    catch { error = "读取站点清单失败。" }
+    catch { self.error = "读取站点清单失败。" }
   }
 
   private func runAISelection() {
