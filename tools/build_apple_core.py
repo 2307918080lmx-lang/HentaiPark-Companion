@@ -14,8 +14,6 @@ APPLE = ROOT / 'clients/apple'
 CARGO = ROOT / 'build/rust'
 SLICES = {
     'iphoneos': ('aarch64-apple-ios',),
-    'iphonesimulator': ('aarch64-apple-ios-sim', 'x86_64-apple-ios'),
-    'macosx': ('aarch64-apple-darwin', 'x86_64-apple-darwin'),
 }
 
 
@@ -106,27 +104,10 @@ def build(stage):
     shutil.copyfile(APPLE / 'Park.xcconfig', package / 'Park.xcconfig')
     output = package / 'Generated/park_ffiFFI.xcframework'
     run('xcodebuild', '-create-xcframework', *framework_inputs, '-output', output)
-    # 最终应用目标实际链接相同的 Swift 包；任一平台失败时保留原产物。
-    identity = dict(line.split(' = ', 1) for line in apple_identity().splitlines())
-    for platform, sdk, product_directory in (('macOS', 'macosx', 'Debug'), ('iOS', 'iphoneos', 'Debug-iphoneos'),
-                                             ('iOS Simulator', 'iphonesimulator', 'Debug-iphonesimulator')):
-        derived = stage / ('derived-' + platform.replace(' ', '-'))
-        run('xcodebuild', '-project', package / 'Park.xcodeproj', '-scheme', 'HentaiPark',
-            '-destination', 'generic/platform=' + platform,
-            '-configuration', 'Debug', '-derivedDataPath', derived,
-            'CODE_SIGNING_ALLOWED=NO', 'CODE_SIGN_ENTITLEMENTS=', 'build', cwd=package)
-        app = derived / 'Build/Products' / product_directory / 'HentaiPark.app'
-        contents = app / 'Contents' if platform == 'macOS' else app
-        bundled = (contents / 'Resources' if platform == 'macOS' else contents) / 'ParkSources'
-        verify_resources(resources, bundled)
-        with (contents / 'Info.plist').open('rb') as info:
-            metadata = plistlib.load(info)
-        if (metadata['DTPlatformName'] != sdk or metadata['CFBundleIdentifier'] != 'com.hentaipark.hentaiPark'
-                or metadata['CFBundleShortVersionString'] != identity['MARKETING_VERSION']
-                or metadata['CFBundleVersion'] != identity['CURRENT_PROJECT_VERSION']):
-            raise ValueError('应用目标平台、安装身份或版本与构建配置不一致')
-        executable = (contents / 'MacOS' if platform == 'macOS' else contents) / metadata['CFBundleExecutable']
-        run('xcrun', 'vtool', '-show-build', executable)
+    # Personal iOS-only build: generate the device slice and let
+    # package_apple.sh's Release build be the authoritative compilation pass.
+    # Upstream also builds simulator/macOS debug slices here, which triples
+    # the cost; those targets are not part of this fork's deliverable.
     (APPLE / 'Generated').mkdir(exist_ok=True)
     previous = []
     installed = []

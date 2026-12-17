@@ -232,12 +232,17 @@ extension View {
     /// pre-existing thin-material treatment as the fallback for older systems.
     @ViewBuilder
     func parkGlass<S: Shape>(in shape: S) -> some View {
+#if compiler(>=6.2)
         if #available(iOS 26.0, macOS 26.0, *) {
             self.glassEffect(.regular, in: shape)
         } else {
             self.background(.ultraThinMaterial, in: shape)
                 .overlay(shape.stroke(Color.white.opacity(0.18), lineWidth: 0.7))
         }
+#else
+        self.background(.ultraThinMaterial, in: shape)
+            .overlay(shape.stroke(Color.white.opacity(0.18), lineWidth: 0.7))
+#endif
     }
 
     @ViewBuilder
