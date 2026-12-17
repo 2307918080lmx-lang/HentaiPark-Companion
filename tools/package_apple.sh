@@ -9,7 +9,7 @@ if [ -z "${DEVELOPER_DIR:-}" ]; then
   done
   export DEVELOPER_DIR
 fi
-xcodebuild -version | head -1
+echo "DEVELOPER_DIR=${DEVELOPER_DIR:-default}"
 version=$(node tools/platform_build.mjs metadata)
 name=$(sed -n 's/^version=//p' <<< "$version")
 number=$(sed -n 's/^build_number=//p' <<< "$version")
